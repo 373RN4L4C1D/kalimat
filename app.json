@@ -24,9 +24,13 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "kalimat",
-    "extra": {
-      "supportsRTL": true,
-      "forcesRTL": true
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }

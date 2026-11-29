@@ -19,9 +19,9 @@ jobs:
         with:
           version: latest
       - name: Store API key in Supabase
-        run: supabase secrets set --project-ref "$REF" ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}"
+        run: supabase secrets set --remote="$REF" --yes ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}"
       - name: Deploy function
-        run: supabase functions deploy analyse --project-ref "$REF" --no-verify-jwt
+        run: supabase functions deploy analyse --remote="$REF" --no-verify-jwt --yes
       - name: Smoke test
         run: |
           SECRET=$(sed -n "s/.*APP_SECRET = '\(.*\)'.*/\1/p" supabase/functions/analyse/secret.ts)

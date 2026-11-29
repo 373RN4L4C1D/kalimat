@@ -1,0 +1,319 @@
+{
+ "id": "das-wetter",
+ "title": "Das Wetter",
+ "titleAr": "الطقس",
+ "level": "A1",
+ "category": "Alltag",
+ "categoryAr": "الحياة اليومية",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Heute ist das Wetter schlecht.",
+   "ar": "الطقس سيئ اليوم.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Heute",
+     "lemma": "heute",
+     "pos": "ADV",
+     "ar": "اليوم"
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "das",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة التعريف، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Wetter",
+     "lemma": "Wetter",
+     "pos": "NOUN",
+     "ar": "الطقس",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": null,
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 4,
+     "t": "schlecht",
+     "lemma": "schlecht",
+     "pos": "ADJ",
+     "ar": "سيئ",
+     "note": "صفة."
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Es regnet und es ist kalt.",
+   "ar": "إنها تمطر والجو بارد.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Es",
+     "lemma": "es",
+     "pos": "PRON",
+     "ar": "ضمير غير شخصي (it)",
+     "case": "Nom",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "regnet",
+     "lemma": "regnen",
+     "pos": "VERB",
+     "ar": "تمطر",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "regn",
+       "role": "stem"
+      },
+      {
+       "s": "et",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: regnen."
+    },
+    {
+     "i": 2,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 3,
+     "t": "es",
+     "lemma": "es",
+     "pos": "PRON",
+     "ar": "ضمير غير شخصي (it)",
+     "case": "Nom",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 5,
+     "t": "kalt",
+     "lemma": "kalt",
+     "pos": "ADJ",
+     "ar": "بارد",
+     "note": "صفة."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich nehme einen Regenschirm mit.",
+   "ar": "آخذ مظلة معي.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "nehme",
+     "lemma": "mitnehmen",
+     "pos": "VERB",
+     "ar": "يأخذ معه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "nehm",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 4,
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: mitnehmen. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 2,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Regenschirm",
+     "lemma": "Regenschirm",
+     "pos": "NOUN",
+     "ar": "مظلة المطر",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Regenschirme",
+     "parts": [
+      {
+       "s": "Regen",
+       "role": "stem"
+      },
+      {
+       "s": "schirm",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Regenschirme."
+    },
+    {
+     "i": 4,
+     "t": "mit",
+     "lemma": "mitnehmen",
+     "pos": "VERB",
+     "ar": "يأخذ معه",
+     "sep": true,
+     "sepOf": 1,
+     "note": "بادئة الفعل المنفصل «mitnehmen»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Morgen scheint vielleicht die Sonne.",
+   "ar": "ربما تشرق الشمس غدًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Morgen",
+     "lemma": "morgen",
+     "pos": "ADV",
+     "ar": "غدًا"
+    },
+    {
+     "i": 1,
+     "t": "scheint",
+     "lemma": "scheinen",
+     "pos": "VERB",
+     "ar": "تشرق",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "schein",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: scheinen."
+    },
+    {
+     "i": 2,
+     "t": "vielleicht",
+     "lemma": "vielleicht",
+     "pos": "ADV",
+     "ar": "ربما"
+    },
+    {
+     "i": 3,
+     "t": "die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "Sonne",
+     "lemma": "Sonne",
+     "pos": "NOUN",
+     "ar": "الشمس",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Sonnen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Sonnen."
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

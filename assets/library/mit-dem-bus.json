@@ -1,0 +1,500 @@
+{
+ "id": "mit-dem-bus",
+ "title": "Mit dem Bus zur Arbeit",
+ "titleAr": "بالحافلة إلى العمل",
+ "level": "A2",
+ "category": "Arbeit",
+ "categoryAr": "العمل",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Jeden Morgen fahre ich mit dem Bus zur Arbeit.",
+   "ar": "كل صباح أذهب بالحافلة إلى العمل.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Jeden",
+     "lemma": "jeder",
+     "pos": "DET",
+     "ar": "كل",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "Jed",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "«كل»، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Morgen",
+     "lemma": "Morgen",
+     "pos": "NOUN",
+     "ar": "الصباح",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Morgen",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Morgen."
+    },
+    {
+     "i": 2,
+     "t": "fahre",
+     "lemma": "fahren",
+     "pos": "VERB",
+     "ar": "يذهب (بوسيلة نقل)",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "fahr",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: fahren."
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "mit",
+     "lemma": "mit",
+     "pos": "PREP",
+     "ar": "مع / بـ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 5,
+     "t": "dem",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة التعريف، مذكر (der)، مفرد، في حالة الجر (Dativ)."
+    },
+    {
+     "i": 6,
+     "t": "Bus",
+     "lemma": "Bus",
+     "pos": "NOUN",
+     "ar": "الحافلة",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Busse",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Busse."
+    },
+    {
+     "i": 7,
+     "t": "zur",
+     "lemma": "zu",
+     "pos": "PREP",
+     "ar": "إلى",
+     "contraction": [
+      "zu",
+      "der"
+     ],
+     "note": "اختصار: zur = zu + der. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 8,
+     "t": "Arbeit",
+     "lemma": "Arbeit",
+     "pos": "NOUN",
+     "ar": "العمل",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Arbeiten",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الجر (Dativ). الجمع: die Arbeiten."
+    },
+    {
+     "i": 9,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Gestern ist der Bus zu spät gekommen.",
+   "ar": "أمس تأخّرت الحافلة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Gestern",
+     "lemma": "gestern",
+     "pos": "ADV",
+     "ar": "أمس"
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 2,
+     "t": "der",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة التعريف، مذكر (der)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Bus",
+     "lemma": "Bus",
+     "pos": "NOUN",
+     "ar": "الحافلة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Busse",
+     "note": "اسم مذكر (der)، مفرد، في حالة الرفع (Nominativ). الجمع: die Busse."
+    },
+    {
+     "i": 4,
+     "t": "zu",
+     "lemma": "zu",
+     "pos": "ADV",
+     "ar": "أكثر من اللازم (جدًا)"
+    },
+    {
+     "i": 5,
+     "t": "spät",
+     "lemma": "spät",
+     "pos": "ADJ",
+     "ar": "متأخر",
+     "note": "صفة."
+    },
+    {
+     "i": 6,
+     "t": "gekommen",
+     "lemma": "kommen",
+     "pos": "VERB",
+     "ar": "يأتي / يصل",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "komm",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من kommen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Deshalb habe ich meinen Chef angerufen.",
+   "ar": "لذلك اتصلتُ بمديري.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Deshalb",
+     "lemma": "deshalb",
+     "pos": "ADV",
+     "ar": "لذلك"
+    },
+    {
+     "i": 1,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 2,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "meinen",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "Chef",
+     "lemma": "Chef",
+     "pos": "NOUN",
+     "ar": "المدير",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Chefs",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Chefs."
+    },
+    {
+     "i": 5,
+     "t": "angerufen",
+     "lemma": "anrufen",
+     "pos": "VERB",
+     "ar": "يتصل بـ (هاتفيًا)",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "an",
+       "role": "prefix"
+      },
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "ruf",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من anrufen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Er war nicht böse.",
+   "ar": "لم يكن غاضبًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Er",
+     "lemma": "er",
+     "pos": "PRON",
+     "ar": "هو",
+     "case": "Nom",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "m",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "war",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Prät",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في الماضي البسيط (Präteritum)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "nicht",
+     "lemma": "nicht",
+     "pos": "ADV",
+     "ar": "لا / ليس"
+    },
+    {
+     "i": 3,
+     "t": "böse",
+     "lemma": "böse",
+     "pos": "ADJ",
+     "ar": "غاضب",
+     "note": "صفة."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Heute nehme ich einen früheren Bus.",
+   "ar": "اليوم آخذ حافلة أبكر.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Heute",
+     "lemma": "heute",
+     "pos": "ADV",
+     "ar": "اليوم"
+    },
+    {
+     "i": 1,
+     "t": "nehme",
+     "lemma": "nehmen",
+     "pos": "VERB",
+     "ar": "يأخذ",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "nehm",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: nehmen."
+    },
+    {
+     "i": 2,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "früheren",
+     "lemma": "früh",
+     "pos": "ADJ",
+     "ar": "مبكر",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "komp": true,
+     "parts": [
+      {
+       "s": "früh",
+       "role": "stem"
+      },
+      {
+       "s": "er",
+       "role": "ending"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة في صيغة المقارنة (Komparativ)، تنتهي حسب الاسم: مذكر (der)، النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Bus",
+     "lemma": "Bus",
+     "pos": "NOUN",
+     "ar": "الحافلة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Busse",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Busse."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

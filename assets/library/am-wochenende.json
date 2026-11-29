@@ -1,0 +1,544 @@
+{
+ "id": "am-wochenende",
+ "title": "Am Wochenende",
+ "titleAr": "في عطلة نهاية الأسبوع",
+ "level": "A2",
+ "category": "Freizeit",
+ "categoryAr": "وقت الفراغ",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Am Samstag habe ich meine Freundin besucht.",
+   "ar": "يوم السبت زرتُ صديقتي.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Am",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "contraction": [
+      "an",
+      "dem"
+     ],
+     "note": "اختصار: am = an + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Samstag",
+     "lemma": "Samstag",
+     "pos": "NOUN",
+     "ar": "يوم السبت",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Samstage",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Samstage."
+    },
+    {
+     "i": 2,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Freundin",
+     "lemma": "Freundin",
+     "pos": "NOUN",
+     "ar": "صديقة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Freundinnen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Freundinnen."
+    },
+    {
+     "i": 6,
+     "t": "besucht",
+     "lemma": "besuchen",
+     "pos": "VERB",
+     "ar": "يزور",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "be",
+       "role": "prefix"
+      },
+      {
+       "s": "such",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من besuchen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Wir sind zusammen in den Park gegangen.",
+   "ar": "ذهبنا معًا إلى الحديقة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Wir",
+     "lemma": "wir",
+     "pos": "PRON",
+     "ar": "نحن",
+     "case": "Nom",
+     "person": "1Pl",
+     "number": "Pl",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "sind",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "1Pl",
+     "number": "Pl",
+     "note": "فعل في المضارع (Präsens)، الضمير: نحن (wir). المصدر: sein. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 2,
+     "t": "zusammen",
+     "lemma": "zusammen",
+     "pos": "ADV",
+     "ar": "معًا"
+    },
+    {
+     "i": 3,
+     "t": "in",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "note": "حرف جر يأتي بعده الجر (Dativ) للمكان والزمان، والنصب (Akkusativ) للاتجاه."
+    },
+    {
+     "i": 4,
+     "t": "den",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة التعريف، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Park",
+     "lemma": "Park",
+     "pos": "NOUN",
+     "ar": "الحديقة العامة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Parks",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Parks."
+    },
+    {
+     "i": 6,
+     "t": "gegangen",
+     "lemma": "gehen",
+     "pos": "VERB",
+     "ar": "يذهب (مشيًا)",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "gang",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من gehen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Das Wetter war schön, und wir haben Eis gegessen.",
+   "ar": "كان الطقس جميلًا، وأكلنا البوظة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة التعريف، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Wetter",
+     "lemma": "Wetter",
+     "pos": "NOUN",
+     "ar": "الطقس",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": null,
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 2,
+     "t": "war",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Prät",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في الماضي البسيط (Präteritum)، الضمير: هو / هي (er / sie / es). المصدر: sein. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 3,
+     "t": "schön",
+     "lemma": "schön",
+     "pos": "ADJ",
+     "ar": "جميل",
+     "note": "صفة."
+    },
+    {
+     "i": 4,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 5,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 6,
+     "t": "wir",
+     "lemma": "wir",
+     "pos": "PRON",
+     "ar": "نحن",
+     "case": "Nom",
+     "person": "1Pl",
+     "number": "Pl",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 7,
+     "t": "haben",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Pl",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: نحن (wir). المصدر: haben. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 8,
+     "t": "Eis",
+     "lemma": "Eis",
+     "pos": "NOUN",
+     "ar": "البوظة (الآيس كريم)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": null,
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 9,
+     "t": "gegessen",
+     "lemma": "essen",
+     "pos": "VERB",
+     "ar": "يأكل",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "gess",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من essen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 10,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Am Sonntag habe ich lange geschlafen.",
+   "ar": "يوم الأحد نمتُ طويلًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Am",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "contraction": [
+      "an",
+      "dem"
+     ],
+     "note": "اختصار: am = an + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Sonntag",
+     "lemma": "Sonntag",
+     "pos": "NOUN",
+     "ar": "يوم الأحد",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Sonntage",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Sonntage."
+    },
+    {
+     "i": 2,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "lange",
+     "lemma": "lange",
+     "pos": "ADV",
+     "ar": "طويلًا"
+    },
+    {
+     "i": 5,
+     "t": "geschlafen",
+     "lemma": "schlafen",
+     "pos": "VERB",
+     "ar": "ينام",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "schlaf",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من schlafen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Das war ein schönes Wochenende.",
+   "ar": "كانت عطلة نهاية أسبوع جميلة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "das",
+     "pos": "PRON",
+     "ar": "هذا / ذلك",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "war",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Prät",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في الماضي البسيط (Präteritum)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة النكرة، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "schönes",
+     "lemma": "schön",
+     "pos": "ADJ",
+     "ar": "جميل",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "parts": [
+      {
+       "s": "schön",
+       "role": "stem"
+      },
+      {
+       "s": "es",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: محايد (das)، الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "Wochenende",
+     "lemma": "Wochenende",
+     "pos": "NOUN",
+     "ar": "عطلة نهاية الأسبوع",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Wochenenden",
+     "parts": [
+      {
+       "s": "Wochen",
+       "role": "stem"
+      },
+      {
+       "s": "ende",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). الجمع: die Wochenenden."
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "id": "meine-familie",
+ "title": "Meine Familie",
+ "titleAr": "عائلتي",
+ "level": "A1",
+ "category": "Familie",
+ "categoryAr": "العائلة",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Das ist meine Familie.",
+   "ar": "هذه عائلتي.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "das",
+     "pos": "PRON",
+     "ar": "هذا / ذلك",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Familie",
+     "lemma": "Familie",
+     "pos": "NOUN",
+     "ar": "العائلة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Familien",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Familien."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Mein Vater heißt Karim und meine Mutter heißt Samira.",
+   "ar": "اسم أبي كريم، واسم أمي سميرة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Mein",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "note": "ضمير ملكية، مذكر (der)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Vater",
+     "lemma": "Vater",
+     "pos": "NOUN",
+     "ar": "الأب",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Väter",
+     "note": "اسم مذكر (der)، مفرد، في حالة الرفع (Nominativ). الجمع: die Väter."
+    },
+    {
+     "i": 2,
+     "t": "heißt",
+     "lemma": "heißen",
+     "pos": "VERB",
+     "ar": "يُسمّى",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "heiß",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: heißen."
+    },
+    {
+     "i": 3,
+     "t": "Karim",
+     "lemma": "Karim",
+     "pos": "NAME",
+     "ar": "كريم"
+    },
+    {
+     "i": 4,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 5,
+     "t": "meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 6,
+     "t": "Mutter",
+     "lemma": "Mutter",
+     "pos": "NOUN",
+     "ar": "الأم",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Mütter",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Mütter."
+    },
+    {
+     "i": 7,
+     "t": "heißt",
+     "lemma": "heißen",
+     "pos": "VERB",
+     "ar": "يُسمّى",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "heiß",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: heißen."
+    },
+    {
+     "i": 8,
+     "t": "Samira",
+     "lemma": "Samira",
+     "pos": "NAME",
+     "ar": "سميرة"
+    },
+    {
+     "i": 9,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich habe einen Bruder und zwei Schwestern.",
+   "ar": "لديّ أخ واحد وأختان.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben."
+    },
+    {
+     "i": 2,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Bruder",
+     "lemma": "Bruder",
+     "pos": "NOUN",
+     "ar": "أخ",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Brüder",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Brüder."
+    },
+    {
+     "i": 4,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 5,
+     "t": "zwei",
+     "lemma": "zwei",
+     "pos": "NUM",
+     "ar": "اثنان"
+    },
+    {
+     "i": 6,
+     "t": "Schwestern",
+     "lemma": "Schwester",
+     "pos": "NOUN",
+     "ar": "أخت",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "f",
+     "plural": "Schwestern",
+     "parts": [
+      {
+       "s": "Schwester",
+       "role": "stem"
+      },
+      {
+       "s": "n",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مؤنث (die)، جمع، في حالة النصب (Akkusativ). الجمع: die Schwestern."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Meine Schwestern gehen noch in die Schule.",
+   "ar": "أختاي ما زالتا تذهبان إلى المدرسة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "Mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، جمع، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Schwestern",
+     "lemma": "Schwester",
+     "pos": "NOUN",
+     "ar": "أخت",
+     "case": "Nom",
+     "number": "Pl",
+     "gender": "f",
+     "plural": "Schwestern",
+     "parts": [
+      {
+       "s": "Schwester",
+       "role": "stem"
+      },
+      {
+       "s": "n",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مؤنث (die)، جمع، في حالة الرفع (Nominativ). الجمع: die Schwestern."
+    },
+    {
+     "i": 2,
+     "t": "gehen",
+     "lemma": "gehen",
+     "pos": "VERB",
+     "ar": "يذهب (مشيًا)",
+     "form": "Präs",
+     "person": "3Pl",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "geh",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هم (sie) أو حضرتك (Sie). المصدر: gehen."
+    },
+    {
+     "i": 3,
+     "t": "noch",
+     "lemma": "noch",
+     "pos": "ADV",
+     "ar": "ما زال"
+    },
+    {
+     "i": 4,
+     "t": "in",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "note": "حرف جر يأتي بعده الجر (Dativ) للمكان والزمان، والنصب (Akkusativ) للاتجاه."
+    },
+    {
+     "i": 5,
+     "t": "die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 6,
+     "t": "Schule",
+     "lemma": "Schule",
+     "pos": "NOUN",
+     "ar": "المدرسة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Schulen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Schulen."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Am Sonntag essen wir zusammen.",
+   "ar": "يوم الأحد نأكل معًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Am",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "contraction": [
+      "an",
+      "dem"
+     ],
+     "note": "اختصار: am = an + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Sonntag",
+     "lemma": "Sonntag",
+     "pos": "NOUN",
+     "ar": "يوم الأحد",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Sonntage",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Sonntage."
+    },
+    {
+     "i": 2,
+     "t": "essen",
+     "lemma": "essen",
+     "pos": "VERB",
+     "ar": "يأكل",
+     "form": "Präs",
+     "person": "1Pl",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "ess",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: نحن (wir). المصدر: essen."
+    },
+    {
+     "i": 3,
+     "t": "wir",
+     "lemma": "wir",
+     "pos": "PRON",
+     "ar": "نحن",
+     "case": "Nom",
+     "person": "1Pl",
+     "number": "Pl",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "zusammen",
+     "lemma": "zusammen",
+     "pos": "ADV",
+     "ar": "معًا"
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

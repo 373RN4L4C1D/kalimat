@@ -1,0 +1,501 @@
+{
+ "id": "im-deutschkurs",
+ "title": "Im Deutschkurs",
+ "titleAr": "في دورة اللغة الألمانية",
+ "level": "A2",
+ "category": "Lernen",
+ "categoryAr": "التعلّم",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Ich lerne seit drei Monaten Deutsch.",
+   "ar": "أتعلّم الألمانية منذ ثلاثة أشهر.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "lerne",
+     "lemma": "lernen",
+     "pos": "VERB",
+     "ar": "يتعلّم",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "lern",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: lernen."
+    },
+    {
+     "i": 2,
+     "t": "seit",
+     "lemma": "seit",
+     "pos": "PREP",
+     "ar": "منذ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 3,
+     "t": "drei",
+     "lemma": "drei",
+     "pos": "NUM",
+     "ar": "ثلاثة"
+    },
+    {
+     "i": 4,
+     "t": "Monaten",
+     "lemma": "Monat",
+     "pos": "NOUN",
+     "ar": "شهر",
+     "case": "Dat",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Monate",
+     "parts": [
+      {
+       "s": "Monat",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مذكر (der)، جمع، في حالة الجر (Dativ). الجمع: die Monate."
+    },
+    {
+     "i": 5,
+     "t": "Deutsch",
+     "lemma": "Deutsch",
+     "pos": "NOUN",
+     "ar": "اللغة الألمانية",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": null,
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Der Kurs findet zweimal pro Woche statt.",
+   "ar": "تُعقد الدورة مرتين في الأسبوع.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Der",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة التعريف، مذكر (der)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Kurs",
+     "lemma": "Kurs",
+     "pos": "NOUN",
+     "ar": "الدورة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Kurse",
+     "note": "اسم مذكر (der)، مفرد، في حالة الرفع (Nominativ). الجمع: die Kurse."
+    },
+    {
+     "i": 2,
+     "t": "findet",
+     "lemma": "stattfinden",
+     "pos": "VERB",
+     "ar": "يُقام / يُعقد",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "find",
+       "role": "stem"
+      },
+      {
+       "s": "et",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 6,
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: stattfinden. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 3,
+     "t": "zweimal",
+     "lemma": "zweimal",
+     "pos": "ADV",
+     "ar": "مرتين"
+    },
+    {
+     "i": 4,
+     "t": "pro",
+     "lemma": "pro",
+     "pos": "PREP",
+     "ar": "في كل / لكل",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Woche",
+     "lemma": "Woche",
+     "pos": "NOUN",
+     "ar": "أسبوع",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Wochen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Wochen."
+    },
+    {
+     "i": 6,
+     "t": "statt",
+     "lemma": "stattfinden",
+     "pos": "VERB",
+     "ar": "يُقام / يُعقد",
+     "sep": true,
+     "sepOf": 2,
+     "note": "بادئة الفعل المنفصل «stattfinden»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Unsere Lehrerin erklärt die Grammatik sehr gut.",
+   "ar": "معلّمتنا تشرح القواعد جيدًا جدًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Unsere",
+     "lemma": "unser",
+     "pos": "DET",
+     "ar": "ـنا (ملكنا)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "Unser",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Lehrerin",
+     "lemma": "Lehrerin",
+     "pos": "NOUN",
+     "ar": "المعلّمة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Lehrerinnen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Lehrerinnen."
+    },
+    {
+     "i": 2,
+     "t": "erklärt",
+     "lemma": "erklären",
+     "pos": "VERB",
+     "ar": "يشرح",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "er",
+       "role": "prefix"
+      },
+      {
+       "s": "klär",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: erklären."
+    },
+    {
+     "i": 3,
+     "t": "die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "Grammatik",
+     "lemma": "Grammatik",
+     "pos": "NOUN",
+     "ar": "القواعد",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Grammatiken",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Grammatiken."
+    },
+    {
+     "i": 5,
+     "t": "sehr",
+     "lemma": "sehr",
+     "pos": "ADV",
+     "ar": "جدًا"
+    },
+    {
+     "i": 6,
+     "t": "gut",
+     "lemma": "gut",
+     "pos": "ADJ",
+     "ar": "جيد",
+     "note": "صفة."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Die Artikel sind für mich am schwierigsten.",
+   "ar": "أدوات التعريف هي الأصعب بالنسبة إليّ.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Pl",
+     "note": "أداة التعريف، جمع، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Artikel",
+     "lemma": "Artikel",
+     "pos": "NOUN",
+     "ar": "أداة التعريف",
+     "case": "Nom",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Artikel",
+     "note": "اسم مذكر (der)، جمع، في حالة الرفع (Nominativ). الجمع: die Artikel."
+    },
+    {
+     "i": 2,
+     "t": "sind",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Pl",
+     "number": "Pl",
+     "note": "فعل في المضارع (Präsens)، الضمير: هم (sie) أو حضرتك (Sie). المصدر: sein."
+    },
+    {
+     "i": 3,
+     "t": "für",
+     "lemma": "für",
+     "pos": "PREP",
+     "ar": "لـ / بالنسبة إلى",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "mich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "لي (أنا)",
+     "case": "Akk",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "am",
+     "lemma": "am",
+     "pos": "PART",
+     "ar": "(am … -sten = الأكثر)"
+    },
+    {
+     "i": 6,
+     "t": "schwierigsten",
+     "lemma": "schwierig",
+     "pos": "ADJ",
+     "ar": "صعب",
+     "sup": true,
+     "parts": [
+      {
+       "s": "schwierig",
+       "role": "stem"
+      },
+      {
+       "s": "sten",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة في صيغة التفضيل (am … -sten)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Aber jeden Tag verstehe ich ein bisschen mehr.",
+   "ar": "لكنّي كل يوم أفهم أكثر قليلًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Aber",
+     "lemma": "aber",
+     "pos": "CONJ",
+     "ar": "لكن"
+    },
+    {
+     "i": 1,
+     "t": "jeden",
+     "lemma": "jeder",
+     "pos": "DET",
+     "ar": "كل",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "jed",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "«كل»، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 2,
+     "t": "Tag",
+     "lemma": "Tag",
+     "pos": "NOUN",
+     "ar": "يوم",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Tage",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Tage."
+    },
+    {
+     "i": 3,
+     "t": "verstehe",
+     "lemma": "verstehen",
+     "pos": "VERB",
+     "ar": "يفهم",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "ver",
+       "role": "prefix"
+      },
+      {
+       "s": "steh",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: verstehen."
+    },
+    {
+     "i": 4,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "(ein bisschen = قليلًا)",
+     "note": "جزء من التعبير ein bisschen (قليلًا)."
+    },
+    {
+     "i": 6,
+     "t": "bisschen",
+     "lemma": "bisschen",
+     "pos": "PRON",
+     "ar": "قليل"
+    },
+    {
+     "i": 7,
+     "t": "mehr",
+     "lemma": "mehr",
+     "pos": "ADV",
+     "ar": "أكثر"
+    },
+    {
+     "i": 8,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

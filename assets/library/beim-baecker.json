@@ -1,0 +1,471 @@
+{
+ "id": "beim-baecker",
+ "title": "Beim Bäcker",
+ "titleAr": "عند الخبّاز",
+ "level": "A1",
+ "category": "Einkaufen",
+ "categoryAr": "التسوّق",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Guten Morgen!",
+   "ar": "صباح الخير!",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Guten",
+     "lemma": "gut",
+     "pos": "ADJ",
+     "ar": "جيد",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "Gut",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: مذكر (der)، النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Morgen",
+     "lemma": "Morgen",
+     "pos": "NOUN",
+     "ar": "صباح",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Morgen",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Morgen."
+    },
+    {
+     "i": 2,
+     "t": "!",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich möchte zwei Brötchen, bitte.",
+   "ar": "أريد قطعتين من الخبز الصغير، من فضلك.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "möchte",
+     "lemma": "möchten",
+     "pos": "VERB",
+     "ar": "يودّ / يريد",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "möcht",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: möchten. فعل مساعد: الفعل الأساسي يأتي في آخر الجملة بصيغة المصدر."
+    },
+    {
+     "i": 2,
+     "t": "zwei",
+     "lemma": "zwei",
+     "pos": "NUM",
+     "ar": "اثنان"
+    },
+    {
+     "i": 3,
+     "t": "Brötchen",
+     "lemma": "Brötchen",
+     "pos": "NOUN",
+     "ar": "خبز صغير (صمّون)",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "n",
+     "plural": "Brötchen",
+     "note": "اسم محايد (das)، جمع، في حالة النصب (Akkusativ). الجمع: die Brötchen."
+    },
+    {
+     "i": 4,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 5,
+     "t": "bitte",
+     "lemma": "bitte",
+     "pos": "INTJ",
+     "ar": "من فضلك"
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Möchten Sie auch einen Kuchen?",
+   "ar": "هل تريد أيضًا كعكة؟",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Möchten",
+     "lemma": "möchten",
+     "pos": "VERB",
+     "ar": "يودّ / يريد",
+     "form": "Präs",
+     "person": "3Pl",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "Möcht",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هم (sie) أو حضرتك (Sie). المصدر: möchten. فعل مساعد: الفعل الأساسي يأتي في آخر الجملة بصيغة المصدر."
+    },
+    {
+     "i": 1,
+     "t": "Sie",
+     "lemma": "Sie",
+     "pos": "PRON",
+     "ar": "حضرتك (صيغة الاحترام)",
+     "case": "Nom",
+     "person": "3Pl",
+     "number": "Pl",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 2,
+     "t": "auch",
+     "lemma": "auch",
+     "pos": "ADV",
+     "ar": "أيضًا"
+    },
+    {
+     "i": 3,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "Kuchen",
+     "lemma": "Kuchen",
+     "pos": "NOUN",
+     "ar": "كعكة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Kuchen",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Kuchen."
+    },
+    {
+     "i": 5,
+     "t": "?",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Nein, danke.",
+   "ar": "لا، شكرًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Nein",
+     "lemma": "nein",
+     "pos": "INTJ",
+     "ar": "لا"
+    },
+    {
+     "i": 1,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 2,
+     "t": "danke",
+     "lemma": "danke",
+     "pos": "INTJ",
+     "ar": "شكرًا"
+    },
+    {
+     "i": 3,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Was kostet das?",
+   "ar": "كم ثمن هذا؟",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Was",
+     "lemma": "was",
+     "pos": "PRON",
+     "ar": "كم (هنا)"
+    },
+    {
+     "i": 1,
+     "t": "kostet",
+     "lemma": "kosten",
+     "pos": "VERB",
+     "ar": "يكلّف",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "kost",
+       "role": "stem"
+      },
+      {
+       "s": "et",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: kosten."
+    },
+    {
+     "i": 2,
+     "t": "das",
+     "lemma": "das",
+     "pos": "PRON",
+     "ar": "هذا / ذلك",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "?",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Das kostet einen Euro sechzig.",
+   "ar": "ثمنه يورو واحد وستون سنتًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "das",
+     "pos": "PRON",
+     "ar": "هذا / ذلك",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "kostet",
+     "lemma": "kosten",
+     "pos": "VERB",
+     "ar": "يكلّف",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "kost",
+       "role": "stem"
+      },
+      {
+       "s": "et",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: kosten."
+    },
+    {
+     "i": 2,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Euro",
+     "lemma": "Euro",
+     "pos": "NOUN",
+     "ar": "يورو",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Euro",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Euro."
+    },
+    {
+     "i": 4,
+     "t": "sechzig",
+     "lemma": "sechzig",
+     "pos": "NUM",
+     "ar": "ستون"
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Hier ist das Geld.",
+   "ar": "ها هو المال.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Hier",
+     "lemma": "hier",
+     "pos": "ADV",
+     "ar": "هنا"
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "das",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة التعريف، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Geld",
+     "lemma": "Geld",
+     "pos": "NOUN",
+     "ar": "المال",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Gelder",
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). الجمع: die Gelder."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Schönen Tag!",
+   "ar": "يومًا سعيدًا!",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Schönen",
+     "lemma": "schön",
+     "pos": "ADJ",
+     "ar": "جميل",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "Schön",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: مذكر (der)، النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Tag",
+     "lemma": "Tag",
+     "pos": "NOUN",
+     "ar": "يوم",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Tage",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Tage."
+    },
+    {
+     "i": 2,
+     "t": "!",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

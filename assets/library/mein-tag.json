@@ -1,0 +1,486 @@
+{
+ "id": "mein-tag",
+ "title": "Mein Tag",
+ "titleAr": "يومي",
+ "level": "A1",
+ "category": "Alltag",
+ "categoryAr": "الحياة اليومية",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Ich stehe um sieben Uhr auf.",
+   "ar": "أستيقظ في الساعة السابعة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "stehe",
+     "lemma": "aufstehen",
+     "pos": "VERB",
+     "ar": "يستيقظ / ينهض",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "steh",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 5,
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: aufstehen. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 2,
+     "t": "um",
+     "lemma": "um",
+     "pos": "PREP",
+     "ar": "في الساعة / حول",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "sieben",
+     "lemma": "sieben",
+     "pos": "NUM",
+     "ar": "سبعة"
+    },
+    {
+     "i": 4,
+     "t": "Uhr",
+     "lemma": "Uhr",
+     "pos": "NOUN",
+     "ar": "الساعة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Uhren",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Uhren."
+    },
+    {
+     "i": 5,
+     "t": "auf",
+     "lemma": "aufstehen",
+     "pos": "VERB",
+     "ar": "يستيقظ / ينهض",
+     "sep": true,
+     "sepOf": 1,
+     "note": "بادئة الفعل المنفصل «aufstehen»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Dann trinke ich Kaffee.",
+   "ar": "ثم أشرب القهوة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Dann",
+     "lemma": "dann",
+     "pos": "ADV",
+     "ar": "ثم / بعد ذلك"
+    },
+    {
+     "i": 1,
+     "t": "trinke",
+     "lemma": "trinken",
+     "pos": "VERB",
+     "ar": "يشرب",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "trink",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: trinken."
+    },
+    {
+     "i": 2,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Kaffee",
+     "lemma": "Kaffee",
+     "pos": "NOUN",
+     "ar": "القهوة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Kaffees",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Kaffees."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Um acht Uhr fahre ich mit dem Bus zur Arbeit.",
+   "ar": "في الساعة الثامنة أذهب بالحافلة إلى العمل.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Um",
+     "lemma": "um",
+     "pos": "PREP",
+     "ar": "في الساعة / حول",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "acht",
+     "lemma": "acht",
+     "pos": "NUM",
+     "ar": "ثمانية"
+    },
+    {
+     "i": 2,
+     "t": "Uhr",
+     "lemma": "Uhr",
+     "pos": "NOUN",
+     "ar": "الساعة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Uhren",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Uhren."
+    },
+    {
+     "i": 3,
+     "t": "fahre",
+     "lemma": "fahren",
+     "pos": "VERB",
+     "ar": "يذهب (بوسيلة نقل)",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "fahr",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: fahren."
+    },
+    {
+     "i": 4,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "mit",
+     "lemma": "mit",
+     "pos": "PREP",
+     "ar": "مع / بـ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 6,
+     "t": "dem",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة التعريف، مذكر (der)، مفرد، في حالة الجر (Dativ)."
+    },
+    {
+     "i": 7,
+     "t": "Bus",
+     "lemma": "Bus",
+     "pos": "NOUN",
+     "ar": "الحافلة",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Busse",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Busse."
+    },
+    {
+     "i": 8,
+     "t": "zur",
+     "lemma": "zu",
+     "pos": "PREP",
+     "ar": "إلى",
+     "contraction": [
+      "zu",
+      "der"
+     ],
+     "note": "اختصار: zur = zu + der. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 9,
+     "t": "Arbeit",
+     "lemma": "Arbeit",
+     "pos": "NOUN",
+     "ar": "العمل",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Arbeiten",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الجر (Dativ). الجمع: die Arbeiten."
+    },
+    {
+     "i": 10,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Am Abend koche ich und lese ein Buch.",
+   "ar": "في المساء أطبخ وأقرأ كتابًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Am",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "contraction": [
+      "an",
+      "dem"
+     ],
+     "note": "اختصار: am = an + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Abend",
+     "lemma": "Abend",
+     "pos": "NOUN",
+     "ar": "المساء",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Abende",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Abende."
+    },
+    {
+     "i": 2,
+     "t": "koche",
+     "lemma": "kochen",
+     "pos": "VERB",
+     "ar": "يطبخ",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "koch",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: kochen."
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 5,
+     "t": "lese",
+     "lemma": "lesen",
+     "pos": "VERB",
+     "ar": "يقرأ",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "les",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: lesen."
+    },
+    {
+     "i": 6,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة النكرة، محايد (das)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 7,
+     "t": "Buch",
+     "lemma": "Buch",
+     "pos": "NOUN",
+     "ar": "كتاب",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Bücher",
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). الجمع: die Bücher."
+    },
+    {
+     "i": 8,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Um elf Uhr gehe ich schlafen.",
+   "ar": "في الساعة الحادية عشرة أذهب إلى النوم.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Um",
+     "lemma": "um",
+     "pos": "PREP",
+     "ar": "في الساعة / حول",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "elf",
+     "lemma": "elf",
+     "pos": "NUM",
+     "ar": "أحد عشر"
+    },
+    {
+     "i": 2,
+     "t": "Uhr",
+     "lemma": "Uhr",
+     "pos": "NOUN",
+     "ar": "الساعة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Uhren",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Uhren."
+    },
+    {
+     "i": 3,
+     "t": "gehe",
+     "lemma": "gehen",
+     "pos": "VERB",
+     "ar": "يذهب (مشيًا)",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "geh",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: gehen."
+    },
+    {
+     "i": 4,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "schlafen",
+     "lemma": "schlafen",
+     "pos": "VERB",
+     "ar": "ينام",
+     "form": "Inf",
+     "parts": [
+      {
+       "s": "schlaf",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "المصدر (Infinitiv)، يأتي في آخر الجملة."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

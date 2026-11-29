@@ -1,0 +1,486 @@
+{
+ "id": "meine-wohnung",
+ "title": "Meine Wohnung",
+ "titleAr": "شقتي",
+ "level": "A1",
+ "category": "Wohnen",
+ "categoryAr": "السكن",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Meine Wohnung ist klein, aber hell.",
+   "ar": "شقتي صغيرة، لكنها مضيئة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "Mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Wohnung",
+     "lemma": "Wohnung",
+     "pos": "NOUN",
+     "ar": "الشقة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Wohnungen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Wohnungen."
+    },
+    {
+     "i": 2,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 3,
+     "t": "klein",
+     "lemma": "klein",
+     "pos": "ADJ",
+     "ar": "صغير",
+     "note": "صفة."
+    },
+    {
+     "i": 4,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 5,
+     "t": "aber",
+     "lemma": "aber",
+     "pos": "CONJ",
+     "ar": "لكن"
+    },
+    {
+     "i": 6,
+     "t": "hell",
+     "lemma": "hell",
+     "pos": "ADJ",
+     "ar": "مضيء",
+     "note": "صفة."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Sie hat zwei Zimmer, eine Küche und ein Bad.",
+   "ar": "فيها غرفتان ومطبخ وحمّام.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Sie",
+     "lemma": "sie",
+     "pos": "PRON",
+     "ar": "هي (الشقة)",
+     "case": "Nom",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "f",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "hat",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "ha",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: haben."
+    },
+    {
+     "i": 2,
+     "t": "zwei",
+     "lemma": "zwei",
+     "pos": "NUM",
+     "ar": "اثنان"
+    },
+    {
+     "i": 3,
+     "t": "Zimmer",
+     "lemma": "Zimmer",
+     "pos": "NOUN",
+     "ar": "غرفة",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "n",
+     "plural": "Zimmer",
+     "note": "اسم محايد (das)، جمع، في حالة النصب (Akkusativ). الجمع: die Zimmer."
+    },
+    {
+     "i": 4,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 5,
+     "t": "eine",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة النكرة، مؤنث (die)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 6,
+     "t": "Küche",
+     "lemma": "Küche",
+     "pos": "NOUN",
+     "ar": "مطبخ",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Küchen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Küchen."
+    },
+    {
+     "i": 7,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 8,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة النكرة، محايد (das)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 9,
+     "t": "Bad",
+     "lemma": "Bad",
+     "pos": "NOUN",
+     "ar": "حمّام",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Bäder",
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). الجمع: die Bäder."
+    },
+    {
+     "i": 10,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Im Wohnzimmer steht ein großes Sofa.",
+   "ar": "في غرفة الجلوس توجد أريكة كبيرة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Im",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "contraction": [
+      "in",
+      "dem"
+     ],
+     "note": "اختصار: im = in + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Wohnzimmer",
+     "lemma": "Wohnzimmer",
+     "pos": "NOUN",
+     "ar": "غرفة الجلوس",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Wohnzimmer",
+     "parts": [
+      {
+       "s": "Wohn",
+       "role": "stem"
+      },
+      {
+       "s": "zimmer",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم محايد (das)، مفرد، في حالة الجر (Dativ). الجمع: die Wohnzimmer."
+    },
+    {
+     "i": 2,
+     "t": "steht",
+     "lemma": "stehen",
+     "pos": "VERB",
+     "ar": "توجد",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "steh",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: stehen."
+    },
+    {
+     "i": 3,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة النكرة، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "großes",
+     "lemma": "groß",
+     "pos": "ADJ",
+     "ar": "كبير",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "parts": [
+      {
+       "s": "groß",
+       "role": "stem"
+      },
+      {
+       "s": "es",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: محايد (das)، الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "Sofa",
+     "lemma": "Sofa",
+     "pos": "NOUN",
+     "ar": "أريكة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Sofas",
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). الجمع: die Sofas."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Das Schlafzimmer ist ruhig.",
+   "ar": "غرفة النوم هادئة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة التعريف، محايد (das)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Schlafzimmer",
+     "lemma": "Schlafzimmer",
+     "pos": "NOUN",
+     "ar": "غرفة النوم",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Schlafzimmer",
+     "parts": [
+      {
+       "s": "Schlaf",
+       "role": "stem"
+      },
+      {
+       "s": "zimmer",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم محايد (das)، مفرد، في حالة الرفع (Nominativ). الجمع: die Schlafzimmer."
+    },
+    {
+     "i": 2,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 3,
+     "t": "ruhig",
+     "lemma": "ruhig",
+     "pos": "ADJ",
+     "ar": "هادئ",
+     "note": "صفة."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Die Miete kostet 650 Euro im Monat.",
+   "ar": "الإيجار 650 يورو في الشهر.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Miete",
+     "lemma": "Miete",
+     "pos": "NOUN",
+     "ar": "الإيجار",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Mieten",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Mieten."
+    },
+    {
+     "i": 2,
+     "t": "kostet",
+     "lemma": "kosten",
+     "pos": "VERB",
+     "ar": "يكلّف",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "kost",
+       "role": "stem"
+      },
+      {
+       "s": "et",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: kosten."
+    },
+    {
+     "i": 3,
+     "t": "650",
+     "lemma": "650",
+     "pos": "NUM",
+     "ar": "ستمئة وخمسون"
+    },
+    {
+     "i": 4,
+     "t": "Euro",
+     "lemma": "Euro",
+     "pos": "NOUN",
+     "ar": "يورو",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Euro",
+     "note": "اسم مذكر (der)، جمع، في حالة النصب (Akkusativ). الجمع: die Euro."
+    },
+    {
+     "i": 5,
+     "t": "im",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "contraction": [
+      "in",
+      "dem"
+     ],
+     "note": "اختصار: im = in + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 6,
+     "t": "Monat",
+     "lemma": "Monat",
+     "pos": "NOUN",
+     "ar": "شهر",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Monate",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Monate."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,515 @@
+{
+ "id": "beim-arzt",
+ "title": "Beim Arzt",
+ "titleAr": "عند الطبيب",
+ "level": "A2",
+ "category": "Gesundheit",
+ "categoryAr": "الصحة",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Seit zwei Tagen habe ich Kopfschmerzen.",
+   "ar": "منذ يومين وأنا أعاني من الصداع.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Seit",
+     "lemma": "seit",
+     "pos": "PREP",
+     "ar": "منذ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "zwei",
+     "lemma": "zwei",
+     "pos": "NUM",
+     "ar": "اثنان"
+    },
+    {
+     "i": 2,
+     "t": "Tagen",
+     "lemma": "Tag",
+     "pos": "NOUN",
+     "ar": "يوم",
+     "case": "Dat",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Tage",
+     "parts": [
+      {
+       "s": "Tag",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مذكر (der)، جمع، في حالة الجر (Dativ). الجمع: die Tage."
+    },
+    {
+     "i": 3,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben."
+    },
+    {
+     "i": 4,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "Kopfschmerzen",
+     "lemma": "Kopfschmerz",
+     "pos": "NOUN",
+     "ar": "صداع",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Kopfschmerzen",
+     "parts": [
+      {
+       "s": "Kopf",
+       "role": "stem"
+      },
+      {
+       "s": "schmerz",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مذكر (der)، جمع، في حالة النصب (Akkusativ). الجمع: die Kopfschmerzen."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich rufe beim Arzt an und mache einen Termin.",
+   "ar": "أتصل بعيادة الطبيب وأحدّد موعدًا.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "rufe",
+     "lemma": "anrufen",
+     "pos": "VERB",
+     "ar": "يتصل بـ (هاتفيًا)",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "ruf",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 4,
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: anrufen. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 2,
+     "t": "beim",
+     "lemma": "bei",
+     "pos": "PREP",
+     "ar": "عند",
+     "contraction": [
+      "bei",
+      "dem"
+     ],
+     "note": "اختصار: beim = bei + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 3,
+     "t": "Arzt",
+     "lemma": "Arzt",
+     "pos": "NOUN",
+     "ar": "الطبيب",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Ärzte",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Ärzte."
+    },
+    {
+     "i": 4,
+     "t": "an",
+     "lemma": "anrufen",
+     "pos": "VERB",
+     "ar": "يتصل بـ (هاتفيًا)",
+     "sep": true,
+     "sepOf": 1,
+     "note": "بادئة الفعل المنفصل «anrufen»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 5,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 6,
+     "t": "mache",
+     "lemma": "machen",
+     "pos": "VERB",
+     "ar": "أحدّد",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "mach",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: machen."
+    },
+    {
+     "i": 7,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 8,
+     "t": "Termin",
+     "lemma": "Termin",
+     "pos": "NOUN",
+     "ar": "موعد",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Termine",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Termine."
+    },
+    {
+     "i": 9,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Die Ärztin untersucht mich.",
+   "ar": "الطبيبة تفحصني.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Ärztin",
+     "lemma": "Ärztin",
+     "pos": "NOUN",
+     "ar": "الطبيبة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Ärztinnen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Ärztinnen."
+    },
+    {
+     "i": 2,
+     "t": "untersucht",
+     "lemma": "untersuchen",
+     "pos": "VERB",
+     "ar": "يفحص",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "unter",
+       "role": "prefix"
+      },
+      {
+       "s": "such",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: untersuchen."
+    },
+    {
+     "i": 3,
+     "t": "mich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "ـني (أنا)",
+     "case": "Akk",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Sie sagt, ich soll viel Wasser trinken.",
+   "ar": "تقول إنه ينبغي أن أشرب الكثير من الماء.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Sie",
+     "lemma": "sie",
+     "pos": "PRON",
+     "ar": "هي",
+     "case": "Nom",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "f",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "sagt",
+     "lemma": "sagen",
+     "pos": "VERB",
+     "ar": "يقول",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "sag",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sagen."
+    },
+    {
+     "i": 2,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "soll",
+     "lemma": "sollen",
+     "pos": "VERB",
+     "ar": "ينبغي / يجب أن",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: sollen. فعل مساعد: الفعل الأساسي يأتي في آخر الجملة بصيغة المصدر."
+    },
+    {
+     "i": 5,
+     "t": "viel",
+     "lemma": "viel",
+     "pos": "ADV",
+     "ar": "كثيرًا"
+    },
+    {
+     "i": 6,
+     "t": "Wasser",
+     "lemma": "Wasser",
+     "pos": "NOUN",
+     "ar": "الماء",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Wasser",
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). الجمع: die Wasser."
+    },
+    {
+     "i": 7,
+     "t": "trinken",
+     "lemma": "trinken",
+     "pos": "VERB",
+     "ar": "يشرب",
+     "form": "Inf",
+     "parts": [
+      {
+       "s": "trink",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "المصدر (Infinitiv)، يأتي في آخر الجملة."
+    },
+    {
+     "i": 8,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Morgen bleibe ich zu Hause.",
+   "ar": "غدًا أبقى في البيت.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Morgen",
+     "lemma": "morgen",
+     "pos": "ADV",
+     "ar": "غدًا"
+    },
+    {
+     "i": 1,
+     "t": "bleibe",
+     "lemma": "bleiben",
+     "pos": "VERB",
+     "ar": "يبقى",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "bleib",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: bleiben."
+    },
+    {
+     "i": 2,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "zu",
+     "lemma": "zu",
+     "pos": "PREP",
+     "ar": "في",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 4,
+     "t": "Hause",
+     "lemma": "Haus",
+     "pos": "NOUN",
+     "ar": "البيت",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Häuser",
+     "parts": [
+      {
+       "s": "Haus",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم محايد (das)، مفرد، في حالة الجر (Dativ). الجمع: die Häuser."
+    },
+    {
+     "i": 5,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

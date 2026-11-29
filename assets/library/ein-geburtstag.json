@@ -1,0 +1,522 @@
+{
+ "id": "ein-geburtstag",
+ "title": "Ein Geburtstag",
+ "titleAr": "عيد ميلاد",
+ "level": "A2",
+ "category": "Feste",
+ "categoryAr": "المناسبات",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Nächste Woche hat meine Freundin Geburtstag.",
+   "ar": "الأسبوع القادم عيد ميلاد صديقتي.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Nächste",
+     "lemma": "nächst",
+     "pos": "ADJ",
+     "ar": "القادم",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "Nächst",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: مؤنث (die)، النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Woche",
+     "lemma": "Woche",
+     "pos": "NOUN",
+     "ar": "أسبوع",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Wochen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Wochen."
+    },
+    {
+     "i": 2,
+     "t": "hat",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "ha",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: haben."
+    },
+    {
+     "i": 3,
+     "t": "meine",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مؤنث (die)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "Freundin",
+     "lemma": "Freundin",
+     "pos": "NOUN",
+     "ar": "صديقة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Freundinnen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الرفع (Nominativ). الجمع: die Freundinnen."
+    },
+    {
+     "i": 5,
+     "t": "Geburtstag",
+     "lemma": "Geburtstag",
+     "pos": "NOUN",
+     "ar": "عيد الميلاد",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Geburtstage",
+     "parts": [
+      {
+       "s": "Geburts",
+       "role": "stem"
+      },
+      {
+       "s": "tag",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Geburtstage."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich habe ihr ein kleines Geschenk gekauft.",
+   "ar": "اشتريتُ لها هدية صغيرة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "habe",
+     "lemma": "haben",
+     "pos": "VERB",
+     "ar": "يملك / لديه",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "hab",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: haben. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 2,
+     "t": "ihr",
+     "lemma": "sie",
+     "pos": "PRON",
+     "ar": "لها",
+     "case": "Dat",
+     "person": "3Sg",
+     "number": "Sg",
+     "gender": "f",
+     "note": "ضمير، في حالة الجر (Dativ)."
+    },
+    {
+     "i": 3,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة النكرة، محايد (das)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 4,
+     "t": "kleines",
+     "lemma": "klein",
+     "pos": "ADJ",
+     "ar": "صغير",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "parts": [
+      {
+       "s": "klein",
+       "role": "stem"
+      },
+      {
+       "s": "es",
+       "role": "ending"
+      }
+     ],
+     "note": "صفة، تنتهي حسب الاسم: محايد (das)، النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Geschenk",
+     "lemma": "Geschenk",
+     "pos": "NOUN",
+     "ar": "هدية",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Geschenke",
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). الجمع: die Geschenke."
+    },
+    {
+     "i": 6,
+     "t": "gekauft",
+     "lemma": "kaufen",
+     "pos": "VERB",
+     "ar": "يشتري",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "kauf",
+       "role": "stem"
+      },
+      {
+       "s": "t",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من kaufen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Am Abend feiern wir mit Freunden.",
+   "ar": "في المساء نحتفل مع الأصدقاء.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Am",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "contraction": [
+      "an",
+      "dem"
+     ],
+     "note": "اختصار: am = an + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 1,
+     "t": "Abend",
+     "lemma": "Abend",
+     "pos": "NOUN",
+     "ar": "المساء",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Abende",
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Abende."
+    },
+    {
+     "i": 2,
+     "t": "feiern",
+     "lemma": "feiern",
+     "pos": "VERB",
+     "ar": "يحتفل",
+     "form": "Präs",
+     "person": "1Pl",
+     "number": "Pl",
+     "parts": [
+      {
+       "s": "feier",
+       "role": "stem"
+      },
+      {
+       "s": "n",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: نحن (wir). المصدر: feiern."
+    },
+    {
+     "i": 3,
+     "t": "wir",
+     "lemma": "wir",
+     "pos": "PRON",
+     "ar": "نحن",
+     "case": "Nom",
+     "person": "1Pl",
+     "number": "Pl",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "mit",
+     "lemma": "mit",
+     "pos": "PREP",
+     "ar": "مع / بـ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 5,
+     "t": "Freunden",
+     "lemma": "Freund",
+     "pos": "NOUN",
+     "ar": "صديق",
+     "case": "Dat",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Freunde",
+     "parts": [
+      {
+       "s": "Freund",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مذكر (der)، جمع، في حالة الجر (Dativ). الجمع: die Freunde."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich backe einen Kuchen mit Schokolade.",
+   "ar": "أخبز كعكة بالشوكولاتة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "backe",
+     "lemma": "backen",
+     "pos": "VERB",
+     "ar": "يخبز",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "back",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: backen."
+    },
+    {
+     "i": 2,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Kuchen",
+     "lemma": "Kuchen",
+     "pos": "NOUN",
+     "ar": "كعكة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Kuchen",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Kuchen."
+    },
+    {
+     "i": 4,
+     "t": "mit",
+     "lemma": "mit",
+     "pos": "PREP",
+     "ar": "مع / بـ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 5,
+     "t": "Schokolade",
+     "lemma": "Schokolade",
+     "pos": "NOUN",
+     "ar": "الشوكولاتة",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Schokoladen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الجر (Dativ). الجمع: die Schokoladen."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Alles Gute zum Geburtstag!",
+   "ar": "عيد ميلاد سعيد!",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Alles",
+     "lemma": "alles",
+     "pos": "PRON",
+     "ar": "كل شيء",
+     "case": "Akk",
+     "note": "ضمير، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Gute",
+     "lemma": "Gute",
+     "pos": "NOUN",
+     "ar": "الخير",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": null,
+     "parts": [
+      {
+       "s": "Gut",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 2,
+     "t": "zum",
+     "lemma": "zu",
+     "pos": "PREP",
+     "ar": "إلى",
+     "contraction": [
+      "zu",
+      "dem"
+     ],
+     "note": "اختصار: zum = zu + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 3,
+     "t": "Geburtstag",
+     "lemma": "Geburtstag",
+     "pos": "NOUN",
+     "ar": "عيد الميلاد",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Geburtstage",
+     "parts": [
+      {
+       "s": "Geburts",
+       "role": "stem"
+      },
+      {
+       "s": "tag",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Geburtstage."
+    },
+    {
+     "i": 4,
+     "t": "!",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

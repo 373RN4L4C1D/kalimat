@@ -1,0 +1,110 @@
+[
+ {
+  "id": "mein-tag",
+  "title": "Mein Tag",
+  "titleAr": "يومي",
+  "level": "A1",
+  "category": "Alltag",
+  "categoryAr": "الحياة اليومية",
+  "words": 34
+ },
+ {
+  "id": "beim-baecker",
+  "title": "Beim Bäcker",
+  "titleAr": "عند الخبّاز",
+  "level": "A1",
+  "category": "Einkaufen",
+  "categoryAr": "التسوّق",
+  "words": 28
+ },
+ {
+  "id": "meine-familie",
+  "title": "Meine Familie",
+  "titleAr": "عائلتي",
+  "level": "A1",
+  "category": "Familie",
+  "categoryAr": "العائلة",
+  "words": 32
+ },
+ {
+  "id": "meine-wohnung",
+  "title": "Meine Wohnung",
+  "titleAr": "شقتي",
+  "level": "A1",
+  "category": "Wohnen",
+  "categoryAr": "السكن",
+  "words": 32
+ },
+ {
+  "id": "im-supermarkt",
+  "title": "Im Supermarkt",
+  "titleAr": "في السوبرماركت",
+  "level": "A1",
+  "category": "Einkaufen",
+  "categoryAr": "التسوّق",
+  "words": 25
+ },
+ {
+  "id": "das-wetter",
+  "title": "Das Wetter",
+  "titleAr": "الطقس",
+  "level": "A1",
+  "category": "Alltag",
+  "categoryAr": "الحياة اليومية",
+  "words": 21
+ },
+ {
+  "id": "mit-dem-bus",
+  "title": "Mit dem Bus zur Arbeit",
+  "titleAr": "بالحافلة إلى العمل",
+  "level": "A2",
+  "category": "Arbeit",
+  "categoryAr": "العمل",
+  "words": 32
+ },
+ {
+  "id": "beim-arzt",
+  "title": "Beim Arzt",
+  "titleAr": "عند الطبيب",
+  "level": "A2",
+  "category": "Gesundheit",
+  "categoryAr": "الصحة",
+  "words": 31
+ },
+ {
+  "id": "brief-vom-amt",
+  "title": "Ein Brief vom Amt",
+  "titleAr": "رسالة من الدائرة الرسمية",
+  "level": "A2",
+  "category": "Ämter",
+  "categoryAr": "الدوائر الرسمية",
+  "words": 31
+ },
+ {
+  "id": "am-wochenende",
+  "title": "Am Wochenende",
+  "titleAr": "في عطلة نهاية الأسبوع",
+  "level": "A2",
+  "category": "Freizeit",
+  "categoryAr": "وقت الفراغ",
+  "words": 34
+ },
+ {
+  "id": "im-deutschkurs",
+  "title": "Im Deutschkurs",
+  "titleAr": "في دورة اللغة الألمانية",
+  "level": "A2",
+  "category": "Lernen",
+  "categoryAr": "التعلّم",
+  "words": 35
+ },
+ {
+  "id": "ein-geburtstag",
+  "title": "Ein Geburtstag",
+  "titleAr": "عيد ميلاد",
+  "level": "A2",
+  "category": "Feste",
+  "categoryAr": "المناسبات",
+  "words": 29
+ }
+]

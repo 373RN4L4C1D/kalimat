@@ -1,0 +1,471 @@
+{
+ "id": "brief-vom-amt",
+ "title": "Ein Brief vom Amt",
+ "titleAr": "رسالة من الدائرة الرسمية",
+ "level": "A2",
+ "category": "Ämter",
+ "categoryAr": "الدوائر الرسمية",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Heute ist ein Brief vom Amt gekommen.",
+   "ar": "اليوم وصلت رسالة من الدائرة الرسمية.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Heute",
+     "lemma": "heute",
+     "pos": "ADV",
+     "ar": "اليوم"
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein. هنا فعل مساعد للماضي التام (Perfekt)."
+    },
+    {
+     "i": 2,
+     "t": "ein",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "Brief",
+     "lemma": "Brief",
+     "pos": "NOUN",
+     "ar": "رسالة",
+     "case": "Nom",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Briefe",
+     "note": "اسم مذكر (der)، مفرد، في حالة الرفع (Nominativ). الجمع: die Briefe."
+    },
+    {
+     "i": 4,
+     "t": "vom",
+     "lemma": "von",
+     "pos": "PREP",
+     "ar": "من",
+     "contraction": [
+      "von",
+      "dem"
+     ],
+     "note": "اختصار: vom = von + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 5,
+     "t": "Amt",
+     "lemma": "Amt",
+     "pos": "NOUN",
+     "ar": "الدائرة الرسمية",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Ämter",
+     "note": "اسم محايد (das)، مفرد، في حالة الجر (Dativ). الجمع: die Ämter."
+    },
+    {
+     "i": 6,
+     "t": "gekommen",
+     "lemma": "kommen",
+     "pos": "VERB",
+     "ar": "وصل",
+     "form": "Part",
+     "parts": [
+      {
+       "s": "ge",
+       "role": "prefix"
+      },
+      {
+       "s": "komm",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم المفعول (Partizip II) من kommen، يكوّن مع haben أو sein الماضي التام (Perfekt)."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich muss bis Freitag einen Termin machen.",
+   "ar": "يجب أن أحدّد موعدًا حتى يوم الجمعة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "muss",
+     "lemma": "müssen",
+     "pos": "VERB",
+     "ar": "يجب أن / يضطر إلى",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: müssen. فعل مساعد: الفعل الأساسي يأتي في آخر الجملة بصيغة المصدر."
+    },
+    {
+     "i": 2,
+     "t": "bis",
+     "lemma": "bis",
+     "pos": "PREP",
+     "ar": "حتى",
+     "note": "حرف جر يأتي بعده النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Freitag",
+     "lemma": "Freitag",
+     "pos": "NOUN",
+     "ar": "يوم الجمعة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Freitage",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Freitage."
+    },
+    {
+     "i": 4,
+     "t": "einen",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 5,
+     "t": "Termin",
+     "lemma": "Termin",
+     "pos": "NOUN",
+     "ar": "موعد",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Termine",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Termine."
+    },
+    {
+     "i": 6,
+     "t": "machen",
+     "lemma": "machen",
+     "pos": "VERB",
+     "ar": "أحدّد",
+     "form": "Inf",
+     "parts": [
+      {
+       "s": "mach",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "المصدر (Infinitiv)، يأتي في آخر الجملة."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich brauche meinen Pass und eine Meldebescheinigung.",
+   "ar": "أحتاج إلى جواز سفري وشهادة تسجيل السكن.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "brauche",
+     "lemma": "brauchen",
+     "pos": "VERB",
+     "ar": "يحتاج إلى",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "brauch",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: brauchen."
+    },
+    {
+     "i": 2,
+     "t": "meinen",
+     "lemma": "mein",
+     "pos": "DET",
+     "ar": "ـي (ملكي)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "parts": [
+      {
+       "s": "mein",
+       "role": "stem"
+      },
+      {
+       "s": "en",
+       "role": "ending"
+      }
+     ],
+     "note": "ضمير ملكية، مذكر (der)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 3,
+     "t": "Pass",
+     "lemma": "Pass",
+     "pos": "NOUN",
+     "ar": "جواز السفر",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Pässe",
+     "note": "اسم مذكر (der)، مفرد، في حالة النصب (Akkusativ). الجمع: die Pässe."
+    },
+    {
+     "i": 4,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 5,
+     "t": "eine",
+     "lemma": "ein",
+     "pos": "DET",
+     "ar": "أداة النكرة (واحد)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "parts": [
+      {
+       "s": "ein",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "أداة النكرة، مؤنث (die)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 6,
+     "t": "Meldebescheinigung",
+     "lemma": "Meldebescheinigung",
+     "pos": "NOUN",
+     "ar": "شهادة تسجيل السكن",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Meldebescheinigungen",
+     "parts": [
+      {
+       "s": "Melde",
+       "role": "stem"
+      },
+      {
+       "s": "bescheinigung",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). الجمع: die Meldebescheinigungen."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Das Formular fülle ich online aus.",
+   "ar": "أملأ الاستمارة عبر الإنترنت.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Das",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "note": "أداة التعريف، محايد (das)، مفرد، في حالة النصب (Akkusativ)."
+    },
+    {
+     "i": 1,
+     "t": "Formular",
+     "lemma": "Formular",
+     "pos": "NOUN",
+     "ar": "الاستمارة",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Formulare",
+     "note": "اسم محايد (das)، مفرد، في حالة النصب (Akkusativ). الجمع: die Formulare."
+    },
+    {
+     "i": 2,
+     "t": "fülle",
+     "lemma": "ausfüllen",
+     "pos": "VERB",
+     "ar": "يملأ (استمارة)",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "füll",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 5,
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: ausfüllen. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 3,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 4,
+     "t": "online",
+     "lemma": "online",
+     "pos": "ADV",
+     "ar": "عبر الإنترنت"
+    },
+    {
+     "i": 5,
+     "t": "aus",
+     "lemma": "ausfüllen",
+     "pos": "VERB",
+     "ar": "يملأ (استمارة)",
+     "sep": true,
+     "sepOf": 2,
+     "note": "بادئة الفعل المنفصل «ausfüllen»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Dann ist alles erledigt.",
+   "ar": "بعد ذلك يكون كل شيء قد أُنجز.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Dann",
+     "lemma": "dann",
+     "pos": "ADV",
+     "ar": "ثم / بعد ذلك"
+    },
+    {
+     "i": 1,
+     "t": "ist",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Sg",
+     "number": "Sg",
+     "note": "فعل في المضارع (Präsens)، الضمير: هو / هي (er / sie / es). المصدر: sein."
+    },
+    {
+     "i": 2,
+     "t": "alles",
+     "lemma": "alles",
+     "pos": "PRON",
+     "ar": "كل شيء",
+     "case": "Nom",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "erledigt",
+     "lemma": "erledigt",
+     "pos": "ADJ",
+     "ar": "منجَز",
+     "note": "صفة."
+    },
+    {
+     "i": 4,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

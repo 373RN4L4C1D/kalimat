@@ -1,0 +1,390 @@
+{
+ "id": "im-supermarkt",
+ "title": "Im Supermarkt",
+ "titleAr": "في السوبرماركت",
+ "level": "A1",
+ "category": "Einkaufen",
+ "categoryAr": "التسوّق",
+ "engine": "lib-1",
+ "sentences": [
+  {
+   "text": "Heute kaufe ich im Supermarkt ein.",
+   "ar": "اليوم أتسوّق في السوبرماركت.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Heute",
+     "lemma": "heute",
+     "pos": "ADV",
+     "ar": "اليوم"
+    },
+    {
+     "i": 1,
+     "t": "kaufe",
+     "lemma": "einkaufen",
+     "pos": "VERB",
+     "ar": "يتسوّق",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "kauf",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "sepPart": 5,
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: einkaufen. فعل منفصل: بادئته في آخر الجملة."
+    },
+    {
+     "i": 2,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 3,
+     "t": "im",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "contraction": [
+      "in",
+      "dem"
+     ],
+     "note": "اختصار: im = in + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 4,
+     "t": "Supermarkt",
+     "lemma": "Supermarkt",
+     "pos": "NOUN",
+     "ar": "السوبرماركت",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "m",
+     "plural": "Supermärkte",
+     "parts": [
+      {
+       "s": "Super",
+       "role": "stem"
+      },
+      {
+       "s": "markt",
+       "role": "stem"
+      }
+     ],
+     "note": "اسم مذكر (der)، مفرد، في حالة الجر (Dativ). الجمع: die Supermärkte."
+    },
+    {
+     "i": 5,
+     "t": "ein",
+     "lemma": "einkaufen",
+     "pos": "VERB",
+     "ar": "يتسوّق",
+     "sep": true,
+     "sepOf": 1,
+     "note": "بادئة الفعل المنفصل «einkaufen»: تنفصل عن الفعل وتأتي في آخر الجملة."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Ich brauche Milch, Eier und Tomaten.",
+   "ar": "أحتاج إلى حليب وبيض وطماطم.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "brauche",
+     "lemma": "brauchen",
+     "pos": "VERB",
+     "ar": "يحتاج إلى",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "brauch",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: brauchen."
+    },
+    {
+     "i": 2,
+     "t": "Milch",
+     "lemma": "Milch",
+     "pos": "NOUN",
+     "ar": "حليب",
+     "case": "Akk",
+     "number": "Sg",
+     "gender": "f",
+     "plural": null,
+     "note": "اسم مؤنث (die)، مفرد، في حالة النصب (Akkusativ). لا يُجمع عادةً."
+    },
+    {
+     "i": 3,
+     "t": ",",
+     "pos": "PUNCT"
+    },
+    {
+     "i": 4,
+     "t": "Eier",
+     "lemma": "Ei",
+     "pos": "NOUN",
+     "ar": "بيضة",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "n",
+     "plural": "Eier",
+     "parts": [
+      {
+       "s": "Ei",
+       "role": "stem"
+      },
+      {
+       "s": "er",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم محايد (das)، جمع، في حالة النصب (Akkusativ). الجمع: die Eier."
+    },
+    {
+     "i": 5,
+     "t": "und",
+     "lemma": "und",
+     "pos": "CONJ",
+     "ar": "و"
+    },
+    {
+     "i": 6,
+     "t": "Tomaten",
+     "lemma": "Tomate",
+     "pos": "NOUN",
+     "ar": "طماطم (بندورة)",
+     "case": "Akk",
+     "number": "Pl",
+     "gender": "f",
+     "plural": "Tomaten",
+     "parts": [
+      {
+       "s": "Tomate",
+       "role": "stem"
+      },
+      {
+       "s": "n",
+       "role": "ending"
+      }
+     ],
+     "note": "اسم مؤنث (die)، جمع، في حالة النصب (Akkusativ). الجمع: die Tomaten."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "Die Äpfel sind heute im Angebot.",
+   "ar": "التفاح بسعر مخفّض اليوم.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "Die",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Nom",
+     "number": "Pl",
+     "note": "أداة التعريف، جمع، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 1,
+     "t": "Äpfel",
+     "lemma": "Apfel",
+     "pos": "NOUN",
+     "ar": "تفاحة",
+     "case": "Nom",
+     "number": "Pl",
+     "gender": "m",
+     "plural": "Äpfel",
+     "note": "اسم مذكر (der)، جمع، في حالة الرفع (Nominativ). الجمع: die Äpfel."
+    },
+    {
+     "i": 2,
+     "t": "sind",
+     "lemma": "sein",
+     "pos": "VERB",
+     "ar": "يكون",
+     "form": "Präs",
+     "person": "3Pl",
+     "number": "Pl",
+     "note": "فعل في المضارع (Präsens)، الضمير: هم (sie) أو حضرتك (Sie). المصدر: sein."
+    },
+    {
+     "i": 3,
+     "t": "heute",
+     "lemma": "heute",
+     "pos": "ADV",
+     "ar": "اليوم"
+    },
+    {
+     "i": 4,
+     "t": "im",
+     "lemma": "in",
+     "pos": "PREP",
+     "ar": "في / إلى",
+     "contraction": [
+      "in",
+      "dem"
+     ],
+     "note": "اختصار: im = in + dem. حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 5,
+     "t": "Angebot",
+     "lemma": "Angebot",
+     "pos": "NOUN",
+     "ar": "عرض (تخفيض)",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "n",
+     "plural": "Angebote",
+     "note": "اسم محايد (das)، مفرد، في حالة الجر (Dativ). الجمع: die Angebote."
+    },
+    {
+     "i": 6,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  },
+  {
+   "text": "An der Kasse bezahle ich mit Karte.",
+   "ar": "عند الصندوق أدفع بالبطاقة.",
+   "tokens": [
+    {
+     "i": 0,
+     "t": "An",
+     "lemma": "an",
+     "pos": "PREP",
+     "ar": "على / عند / في",
+     "note": "حرف جر يأتي بعده الجر (Dativ) للمكان والزمان، والنصب (Akkusativ) للاتجاه."
+    },
+    {
+     "i": 1,
+     "t": "der",
+     "lemma": "der",
+     "pos": "DET",
+     "ar": "ال (أداة التعريف)",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "note": "أداة التعريف، مؤنث (die)، مفرد، في حالة الجر (Dativ)."
+    },
+    {
+     "i": 2,
+     "t": "Kasse",
+     "lemma": "Kasse",
+     "pos": "NOUN",
+     "ar": "الصندوق (مكان الدفع)",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Kassen",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الجر (Dativ). الجمع: die Kassen."
+    },
+    {
+     "i": 3,
+     "t": "bezahle",
+     "lemma": "bezahlen",
+     "pos": "VERB",
+     "ar": "يدفع",
+     "form": "Präs",
+     "person": "1Sg",
+     "number": "Sg",
+     "parts": [
+      {
+       "s": "be",
+       "role": "prefix"
+      },
+      {
+       "s": "zahl",
+       "role": "stem"
+      },
+      {
+       "s": "e",
+       "role": "ending"
+      }
+     ],
+     "note": "فعل في المضارع (Präsens)، الضمير: أنا (ich). المصدر: bezahlen."
+    },
+    {
+     "i": 4,
+     "t": "ich",
+     "lemma": "ich",
+     "pos": "PRON",
+     "ar": "أنا",
+     "case": "Nom",
+     "person": "1Sg",
+     "number": "Sg",
+     "note": "ضمير، في حالة الرفع (Nominativ)."
+    },
+    {
+     "i": 5,
+     "t": "mit",
+     "lemma": "mit",
+     "pos": "PREP",
+     "ar": "مع / بـ",
+     "note": "حرف جر يأتي بعده الجر (Dativ)."
+    },
+    {
+     "i": 6,
+     "t": "Karte",
+     "lemma": "Karte",
+     "pos": "NOUN",
+     "ar": "بطاقة",
+     "case": "Dat",
+     "number": "Sg",
+     "gender": "f",
+     "plural": "Karten",
+     "note": "اسم مؤنث (die)، مفرد، في حالة الجر (Dativ). الجمع: die Karten."
+    },
+    {
+     "i": 7,
+     "t": ".",
+     "pos": "PUNCT"
+    }
+   ]
+  }
+ ]
+}

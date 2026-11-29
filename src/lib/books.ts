@@ -8,13 +8,13 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import type { Sentence } from '@/data/types';
-import { sentences } from '../../supabase/functions/_shared/sentences';
 import { analyse } from './ownTexts';
+import { paginate } from './paginate.ts';
 
 export interface BookMeta { id: string; title: string; pages: number; last: number; words: number }
 
 const LIST = 'books.v1';
-const WORDS_PER_PAGE = 300;
+const PAGE = (n: number) => `p${n}.v2`; // v2: analysed with one result per sentence (older pages are re-analysed)
 const web = Platform.OS === 'web';
 
 // ---- storage
@@ -70,27 +70,6 @@ export async function setLastPage(id: string, last: number) {
 
 const countWords = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-/** Pages of about `size` words, cut at sentence ends; line breaks inside a page are kept. */
-export function paginate(text: string, size = WORDS_PER_PAGE): string[] {
-  const pages: string[] = [];
-  let lines: string[] = [], n = 0;
-  for (const { text: s, para } of sentences(text)) {
-    const w = countWords(s);
-    if (n > 0 && n + w > size) { pages.push(lines.join('\n\n')); lines = []; n = 0; }
-    if (para || !lines.length) lines.push(s); else lines[lines.length - 1] += ` ${s}`;
-    n += w;
-  }
-  if (lines.length) pages.push(lines.join('\n\n'));
-  // a run-on "sentence" longer than two pages (lists, tables) is cut by words
-  return pages.flatMap(pg => {
-    const words = pg.split(' ');
-    if (words.length <= size * 2) return [pg];
-    const out: string[] = [];
-    for (let i = 0; i < words.length; i += size) out.push(words.slice(i, i + size).join(' '));
-    return out;
-  });
-}
-
 /** Stores a new book (page texts only, nothing analysed yet) and returns its id. */
 export async function createBook(title: string, text: string): Promise<string> {
   const pages = paginate(text);
@@ -110,13 +89,13 @@ export function loadPage(book: BookMeta, n: number): Promise<Sentence[]> {
   let job = inflight.get(key);
   if (!job) {
     job = (async () => {
-      const cached = await read<Sentence[]>(book.id, `p${n}`);
+      const cached = await read<Sentence[]>(book.id, PAGE(n));
       if (cached) return cached;
       if (!raw.has(book.id)) raw.set(book.id, (await read<string[]>(book.id, 'raw')) ?? []);
       const text = raw.get(book.id)![n];
       if (!text) throw new Error('page missing');
       const { sentences } = await analyse(`${book.title} · ${n + 1}`, text);
-      await write(book.id, `p${n}`, sentences);
+      await write(book.id, PAGE(n), sentences);
       return sentences;
     })().finally(() => inflight.delete(key));
     inflight.set(key, job);

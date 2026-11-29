@@ -1,6 +1,6 @@
 {
   "name": "kalimat",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
@@ -32,7 +32,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "library": "cd tools/library && python3 build.py"
+    "library": "cd tools/library && python3 build.py",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts"
   },
   "private": true
 }

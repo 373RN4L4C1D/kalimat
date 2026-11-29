@@ -23,6 +23,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
       - run: npx expo prebuild --platform android --clean
       - name: Build release APK
         working-directory: android

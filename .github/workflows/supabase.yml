@@ -15,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
       - uses: supabase/setup-cli@v1
         with:
           version: latest
@@ -36,6 +42,19 @@ jobs:
             -d '{"title":"Test","text":"1. Das Zerrbild der Macht\nEs gibt eine Stille, z. B. am 3. Mai.\n\n2. Wer diesen Blick wagt, erkennt es."}' > out2.json
           jq '[.sentences[]? | {text, para}]' out2.json
           jq -e '[.sentences[] | .para == true] == [true, true, true]' out2.json
+          echo "--- analyse (test book, page 1): one result per sentence, same text, same line starts"
+          node --experimental-strip-types --no-warnings --input-type=module -e "
+            import { readFileSync, writeFileSync } from 'node:fs';
+            import { paginate } from './src/lib/paginate.ts';
+            import { sentences } from './supabase/functions/_shared/sentences.ts';
+            const page = paginate(readFileSync('tests/fixtures/testbuch.txt', 'utf8'))[0];
+            writeFileSync('page.json', JSON.stringify({ title: 'Test', text: page }));
+            writeFileSync('expected.json', JSON.stringify(sentences(page).map(p => ({ text: p.text, para: p.para || null }))));"
+          curl -sS --max-time 150 -X POST "https://$REF.supabase.co/functions/v1/analyse" \
+            -H "content-type: application/json" -H "x-app-secret: $SECRET" -d @page.json > out3.json
+          jq -c '[.sentences[]? | {text, para: (.para // null)}]' out3.json > got.json
+          jq -r '.error // "ok"' out3.json; jq 'length' expected.json got.json
+          diff <(jq . expected.json) <(jq . got.json)
           echo "--- extract (pdf)"
           B64=$(base64 -w0 supabase/tests/sample.pdf)
           curl -sS --max-time 60 -X POST "https://$REF.supabase.co/functions/v1/extract" \

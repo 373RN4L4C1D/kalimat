@@ -2,11 +2,10 @@
 // Splits the text into chunks of sentences, analyses them in parallel with Claude
 // through a forced tool call (strict JSON), then checks and links the result.
 import { APP_SECRET } from '../_shared/secret.ts';
-import { type Piece, sentences as splitSentences } from '../_shared/sentences.ts';
+import { analyseText } from '../_shared/analyseText.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_CHARS = 4000;
-const CHUNK_WORDS = 60;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'content-type, x-app-secret',
@@ -74,26 +73,8 @@ Rules:
 - parts only when the word has a prefix, ending or is a compound; parts must join exactly to t.
 - Notes: short, Arabic, useful for a learner (case reason, separable verb, Perfekt auxiliary, plural form).`;
 
-function chunks(pieces: Piece[]): Piece[][] {
-  const out: Piece[][] = [];
-  let cur: Piece[] = [], words = 0;
-  for (const s of pieces) {
-    const w = s.text.split(' ').length;
-    if (cur.length && words + w > CHUNK_WORDS) { out.push(cur); cur = []; words = 0; }
-    cur.push(s); words += w;
-  }
-  if (cur.length) out.push(cur);
-  return out;
-}
-
-/** One chunk: the model's sentences, aligned back to the input so text and line breaks stay exact. */
-async function analyse(pieces: Piece[]): Promise<any[]> {
-  const out = await ask(pieces.map(p => p.text));
-  if (out.length !== pieces.length) return out.map((sent, k) => ({ ...sent, para: k === 0 && pieces[0].para }));
-  return out.map((sent, k) => ({ ...sent, text: pieces[k].text, para: pieces[k].para }));
-}
-
-async function ask(sentences: string[]): Promise<any[]> {
+/** Raw tool input from the model; shape is checked in analyseText. */
+async function ask(sentences: string[]): Promise<unknown> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -107,31 +88,12 @@ async function ask(sentences: string[]): Promise<any[]> {
       system: SYSTEM,
       tools: [TOOL],
       tool_choice: { type: 'tool', name: 'analysis' },
-      messages: [{ role: 'user', content: sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
+      messages: [{ role: 'user', content: `${sentences.length} lines, return exactly ${sentences.length} sentences:\n` + sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
     }),
   });
   if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  const block = data.content.find((b: any) => b.type === 'tool_use');
-  return block.input.sentences;
-}
-
-// Make the model output safe for the app: indexes, joins, links.
-function clean(sent: any) {
-  const tokens = (sent.tokens ?? []).map((t: any, i: number) => {
-    const tok: any = { ...t, i };
-    if (tok.parts && tok.parts.map((p: any) => p.s).join('') !== tok.t) delete tok.parts;
-    if (tok.pos !== 'NOUN') { delete tok.plural; }
-    if (!tok.lemma) tok.lemma = tok.t;
-    return tok;
-  });
-  for (const tok of tokens) {
-    if (tok.sep) {
-      const verb = tokens[tok.sepOf] ?? tokens.find((o: any) => o !== tok && o.lemma === tok.lemma && o.pos === 'VERB');
-      if (verb && verb !== tok) { tok.sepOf = verb.i; verb.sepPart = tok.i; } else { delete tok.sep; delete tok.sepOf; }
-    } else delete tok.sepOf;
-  }
-  return sent.para ? { text: sent.text, ar: sent.ar, para: true, tokens } : { text: sent.text, ar: sent.ar, tokens };
+  return data.content?.find((b: any) => b.type === 'tool_use')?.input ?? null;
 }
 
 Deno.serve(async req => {
@@ -145,8 +107,7 @@ Deno.serve(async req => {
   if (text.length > MAX_CHARS) return json({ error: `text longer than ${MAX_CHARS} characters` }, 413);
 
   try {
-    const parts = await Promise.all(chunks(splitSentences(text)).map(analyse));
-    const sentences = parts.flat().map(clean);
+    const sentences = await analyseText(text, ask);
     return json({
       id: `own-${Date.now()}`,
       title: (title || sentences[0]?.text.slice(0, 40) || 'Text').trim(),

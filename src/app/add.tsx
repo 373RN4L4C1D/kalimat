@@ -2,7 +2,8 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { createBook, paginate } from '@/lib/books';
+import { createBook } from '@/lib/books';
+import { paginate } from '@/lib/paginate';
 import { analyseAndSave, importFile } from '@/lib/ownTexts';
 import { C, F, START } from '@/theme';
 

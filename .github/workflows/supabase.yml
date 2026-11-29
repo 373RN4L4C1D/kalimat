@@ -30,6 +30,12 @@ jobs:
             -d '{"title":"Test","text":"Ich rufe morgen beim Arzt an. Die Kinder spielen im Garten."}' > out.json
           jq '{error, engine, sentences: [.sentences[]? | {text, ar, words: [.tokens[] | select(.pos!="PUNCT") | "\(.t)=\(.lemma)|\(.ar)|\(.case // .form // "")"]}]}' out.json
           jq -e '.sentences | length == 2' out.json
+          echo "--- analyse (heading + numbered paragraph)"
+          curl -sS --max-time 150 -X POST "https://$REF.supabase.co/functions/v1/analyse" \
+            -H "content-type: application/json" -H "x-app-secret: $SECRET" \
+            -d '{"title":"Test","text":"1. Das Zerrbild der Macht\nEs gibt eine Stille, z. B. am 3. Mai.\n\n2. Wer diesen Blick wagt, erkennt es."}' > out2.json
+          jq '[.sentences[]? | {text, para}]' out2.json
+          jq -e '[.sentences[] | .para == true] == [true, true, true]' out2.json
           echo "--- extract (pdf)"
           B64=$(base64 -w0 supabase/tests/sample.pdf)
           curl -sS --max-time 60 -X POST "https://$REF.supabase.co/functions/v1/extract" \

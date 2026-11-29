@@ -8,6 +8,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import type { Sentence } from '@/data/types';
+import { sentences } from '../../supabase/functions/_shared/sentences';
 import { analyse } from './ownTexts';
 
 export interface BookMeta { id: string; title: string; pages: number; last: number; words: number }
@@ -69,24 +70,18 @@ export async function setLastPage(id: string, last: number) {
 
 const countWords = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-/** Pages of about `size` words, cut at sentence ends; paragraph breaks are kept inside a page. */
+/** Pages of about `size` words, cut at sentence ends; line breaks inside a page are kept. */
 export function paginate(text: string, size = WORDS_PER_PAGE): string[] {
   const pages: string[] = [];
-  let page: string[] = [], para = '', n = 0;
-  const endPara = () => { if (para.trim()) page.push(para.trim()); para = ''; };
-  const endPage = () => { endPara(); if (page.length) pages.push(page.join('\n\n')); page = []; n = 0; };
-
-  for (const p of text.split(/\n\s*\n/)) {
-    const sentences = p.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+["“”»«']*\s*|[^.!?]+$/g) ?? [];
-    for (const s of sentences) {
-      const w = countWords(s);
-      if (n > 0 && n + w > size) endPage();
-      para += s; n += w;
-    }
-    endPara();
+  let lines: string[] = [], n = 0;
+  for (const { text: s, para } of sentences(text)) {
+    const w = countWords(s);
+    if (n > 0 && n + w > size) { pages.push(lines.join('\n\n')); lines = []; n = 0; }
+    if (para || !lines.length) lines.push(s); else lines[lines.length - 1] += ` ${s}`;
+    n += w;
   }
-  endPage();
-  // a run-on "sentence" longer than a page (lists, tables) is cut by words
+  if (lines.length) pages.push(lines.join('\n\n'));
+  // a run-on "sentence" longer than two pages (lists, tables) is cut by words
   return pages.flatMap(pg => {
     const words = pg.split(' ');
     if (words.length <= size * 2) return [pg];

@@ -109,11 +109,13 @@ export function ReaderView({ title, subtitle, chips = [], sentences, pageKey, fo
             </View>
           ))
         ) : (
-          <Text style={[s.de, { fontSize, lineHeight: fontSize * 1.75 }]}>
+          <View>
             {sentences.map((sent, si) => (
-              <Fragment key={si}>{si > 0 ? ' ' : ''}{renderSentence(sent, si)}</Fragment>
+              <Text key={si} style={[s.de, { fontSize, lineHeight: fontSize * 1.6 }, si > 0 && sent.para && { marginTop: fontSize * 0.9 }]}>
+                {renderSentence(sent, si)}
+              </Text>
             ))}
-          </Text>
+          </View>
         )}
 
         {colours && sentences.length > 0 && (

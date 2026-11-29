@@ -28,7 +28,7 @@ export interface Token {
   contraction?: [string, string]; // zum -> ['zu', 'dem']
 }
 
-export interface Sentence { text: string; ar: string; tokens: Token[] }
+export interface Sentence { text: string; ar: string; para?: boolean; tokens: Token[] } // para: starts a new line
 
 export interface LibraryText {
   id: string;

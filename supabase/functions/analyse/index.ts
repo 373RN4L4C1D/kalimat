@@ -2,6 +2,7 @@
 // Splits the text into chunks of sentences, analyses them in parallel with Claude
 // through a forced tool call (strict JSON), then checks and links the result.
 import { APP_SECRET } from '../_shared/secret.ts';
+import { type Piece, sentences as splitSentences } from '../_shared/sentences.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_CHARS = 4000;
@@ -63,7 +64,8 @@ const TOOL = {
 
 const SYSTEM = `You analyse German text for Arabic-speaking learners (A1-C1).
 Rules:
-- Keep every sentence exactly as given; tokens in order; punctuation as separate PUNCT tokens.
+- Return exactly one entry per numbered input line, in order, text unchanged (a heading or list item counts as one sentence). Never merge or split lines.
+- Tokens in order; punctuation as separate PUNCT tokens; list numbers like "2." are NUM + PUNCT.
 - Arabic meanings in Modern Standard Arabic and correct for THIS context (Bank = بنك or مقعد).
 - Nouns always get gender, plural (null if none), case and number. Finite verbs get form and person; participles form "Part"; infinitives form "Inf".
 - Articles/possessives (DET) get case, number and gender (singular).
@@ -72,15 +74,11 @@ Rules:
 - parts only when the word has a prefix, ending or is a compound; parts must join exactly to t.
 - Notes: short, Arabic, useful for a learner (case reason, separable verb, Perfekt auxiliary, plural form).`;
 
-function splitSentences(text: string): string[] {
-  return text.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["“”»]?|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
-}
-
-function chunks(sentences: string[]): string[][] {
-  const out: string[][] = [];
-  let cur: string[] = [], words = 0;
-  for (const s of sentences) {
-    const w = s.split(' ').length;
+function chunks(pieces: Piece[]): Piece[][] {
+  const out: Piece[][] = [];
+  let cur: Piece[] = [], words = 0;
+  for (const s of pieces) {
+    const w = s.text.split(' ').length;
     if (cur.length && words + w > CHUNK_WORDS) { out.push(cur); cur = []; words = 0; }
     cur.push(s); words += w;
   }
@@ -88,7 +86,14 @@ function chunks(sentences: string[]): string[][] {
   return out;
 }
 
-async function analyse(sentences: string[]): Promise<any[]> {
+/** One chunk: the model's sentences, aligned back to the input so text and line breaks stay exact. */
+async function analyse(pieces: Piece[]): Promise<any[]> {
+  const out = await ask(pieces.map(p => p.text));
+  if (out.length !== pieces.length) return out.map((sent, k) => ({ ...sent, para: k === 0 && pieces[0].para }));
+  return out.map((sent, k) => ({ ...sent, text: pieces[k].text, para: pieces[k].para }));
+}
+
+async function ask(sentences: string[]): Promise<any[]> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -102,7 +107,7 @@ async function analyse(sentences: string[]): Promise<any[]> {
       system: SYSTEM,
       tools: [TOOL],
       tool_choice: { type: 'tool', name: 'analysis' },
-      messages: [{ role: 'user', content: sentences.map((s, k) => `${k + 1}. ${s}`).join('\n') }],
+      messages: [{ role: 'user', content: sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
     }),
   });
   if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
@@ -126,7 +131,7 @@ function clean(sent: any) {
       if (verb && verb !== tok) { tok.sepOf = verb.i; verb.sepPart = tok.i; } else { delete tok.sep; delete tok.sepOf; }
     } else delete tok.sepOf;
   }
-  return { text: sent.text, ar: sent.ar, tokens };
+  return sent.para ? { text: sent.text, ar: sent.ar, para: true, tokens } : { text: sent.text, ar: sent.ar, tokens };
 }
 
 Deno.serve(async req => {

@@ -11,7 +11,7 @@ export default function Reader() {
   if (!text) return <Text style={s.missing}>النص غير موجود</Text>;
   return (
     <ReaderView title={text.title} subtitle={text.titleAr} sentences={text.sentences}
-      chips={[{ label: text.categoryAr }, { label: text.level, level: true }]} />
+      chips={text.id.startsWith('own-') ? [] : [{ label: text.categoryAr }, { label: text.level, level: true }]} />
   );
 }
 

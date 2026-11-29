@@ -1,16 +1,21 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LIBRARY } from '@/data/library';
+import { useOwnTexts } from '@/lib/ownTexts';
 import { C, F, START } from '@/theme';
 
-const LEVELS = ['الكل', 'A1', 'A2'] as const;
+const LEVELS = ['الكل', 'نصوصي', 'A1', 'A2'] as const;
 
 export default function Library() {
   const insets = useSafeAreaInsets();
   const [level, setLevel] = useState<(typeof LEVELS)[number]>('الكل');
-  const texts = LIBRARY.filter(t => level === 'الكل' || t.level === level);
+  const own = useOwnTexts();
+  useFocusEffect(own.reload);
+  const all = [...own.texts, ...LIBRARY];
+  const texts = all.filter(t =>
+    level === 'الكل' || (level === 'نصوصي' ? t.id.startsWith('own-') : !t.id.startsWith('own-') && t.level === level));
 
   return (
     <FlatList
@@ -21,6 +26,9 @@ export default function Library() {
         <View style={s.header}>
           <Text style={s.brand}>كلمات</Text>
           <Text style={s.tagline}>اقرأ الألمانية كلمة بكلمة</Text>
+          <Pressable style={s.add} onPress={() => router.push('/add')}>
+            <Text style={s.addLabel}>＋ نص جديد</Text>
+          </Pressable>
           <View style={s.chips}>
             {LEVELS.map(l => (
               <Pressable key={l} onPress={() => setLevel(l)} style={[s.chip, level === l && s.chipOn]}>
@@ -33,7 +41,7 @@ export default function Library() {
       renderItem={({ item }) => (
         <Pressable style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]} onPress={() => router.push(`/reader/${item.id}`)}>
           <View style={s.cardTop}>
-            <Text style={s.level}>{item.level}</Text>
+            {!item.id.startsWith('own-') && <Text style={s.level}>{item.level}</Text>}
             <Text style={s.category}>{item.categoryAr}</Text>
           </View>
           <Text style={s.title}>{item.title}</Text>
@@ -50,6 +58,8 @@ const s = StyleSheet.create({
   header: { gap: 6, marginBottom: 10 },
   brand: { fontFamily: F.arBold, fontSize: 40, color: C.accent, textAlign: START },
   tagline: { fontFamily: F.ar, fontSize: 16, color: C.muted, textAlign: START },
+  add: { backgroundColor: C.accent, borderRadius: 16, paddingVertical: 14, alignItems: 'center', marginTop: 14 },
+  addLabel: { fontFamily: F.arSemi, fontSize: 16, color: '#fff' },
   chips: { flexDirection: 'row', gap: 8, marginTop: 14 },
   chip: { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 999, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.pill },

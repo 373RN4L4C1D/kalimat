@@ -1,0 +1,32 @@
+name: Deploy analyse function
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/supabase.yml']
+  workflow_dispatch:
+
+env:
+  REF: vojwmhzuxromftcqkxft
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Store API key in Supabase
+        run: supabase secrets set --project-ref "$REF" ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}"
+      - name: Deploy function
+        run: supabase functions deploy analyse --project-ref "$REF" --no-verify-jwt
+      - name: Smoke test
+        run: |
+          SECRET=$(sed -n "s/.*APP_SECRET = '\(.*\)'.*/\1/p" supabase/functions/analyse/secret.ts)
+          curl -sS --max-time 150 -X POST "https://$REF.supabase.co/functions/v1/analyse" \
+            -H "content-type: application/json" -H "x-app-secret: $SECRET" \
+            -d '{"title":"Test","text":"Ich rufe morgen beim Arzt an. Die Kinder spielen im Garten."}' > out.json
+          jq '{error, engine, sentences: [.sentences[]? | {text, ar, words: [.tokens[] | select(.pos!="PUNCT") | "\(.t)=\(.lemma)|\(.ar)|\(.case // .form // "")"]}]}' out.json
+          jq -e '.sentences | length == 2' out.json

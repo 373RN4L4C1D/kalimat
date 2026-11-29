@@ -5,9 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DetailsSheet } from '@/components/DetailsSheet';
 import { Pill } from '@/components/Pill';
 import { WordCard } from '@/components/WordCard';
-import { LIBRARY } from '@/data/library';
 import type { Sentence, Token } from '@/data/types';
 import { genderOf } from '@/lib/grammar';
+import { useText } from '@/lib/ownTexts';
 import { say, stopSpeaking } from '@/lib/speech';
 import { C, F, START } from '@/theme';
 
@@ -16,7 +16,7 @@ type Sel = { s: number; i: number } | null;
 
 export default function Reader() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const text = LIBRARY.find(t => t.id === id);
+  const text = useText(id);
   const insets = useSafeAreaInsets();
   const [sel, setSel] = useState<Sel>(null);
   const [details, setDetails] = useState(false);
@@ -37,6 +37,7 @@ export default function Reader() {
     return [token, undefined];
   }, [token, sel, text]);
 
+  if (text === undefined) return <View style={s.screen} />;
   if (!text) return <Text style={s.missing}>النص غير موجود</Text>;
 
   const isSelected = (si: number, t: Token) =>

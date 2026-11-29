@@ -1,8 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as DocumentPicker from 'expo-document-picker';
+import { File as FsFile } from 'expo-file-system';
+import { Platform } from 'react-native';
 import { useCallback, useEffect, useState } from 'react';
 import type { LibraryText } from '@/data/types';
 import { LIBRARY } from '@/data/library';
-import { ANALYSE_URL, APP_SECRET } from './config';
+import { ANALYSE_URL, APP_SECRET, EXTRACT_URL } from './config';
 
 const KEY = 'ownTexts.v1';
 
@@ -52,4 +55,37 @@ export function useText(id: string | undefined) {
     if (!bundled) loadOwnTexts().then(ts => setOwn(ts.find(t => t.id === id) ?? null));
   }, [id, bundled]);
   return bundled ?? own; // undefined while loading, null if missing
+}
+
+// ---- file import (no OCR): the server extracts plain text, the user can trim it before analysis
+
+const TYPES = [
+  'text/plain', 'text/markdown', 'text/html', 'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.oasis.opendocument.text',
+];
+
+function toBase64(buf: ArrayBuffer) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+/** Lets the user pick a file; returns its name and extracted text, or null if cancelled. */
+export async function importFile(): Promise<{ name: string; text: string } | null> {
+  const picked = await DocumentPicker.getDocumentAsync({ type: TYPES, copyToCacheDirectory: true });
+  if (picked.canceled) return null;
+  const asset = picked.assets[0];
+  const buf = Platform.OS === 'web' && asset.file ? await asset.file.arrayBuffer() : await new FsFile(asset.uri).arrayBuffer();
+  const res = await fetch(EXTRACT_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-app-secret': APP_SECRET },
+    body: JSON.stringify({ name: asset.name, base64: toBase64(buf) }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || typeof body.text !== 'string') {
+    throw new Error(body.code === 'empty' ? 'EMPTY' : body.error ?? `HTTP ${res.status}`);
+  }
+  return { name: asset.name.replace(/\.[^.]+$/, ''), text: body.text };
 }

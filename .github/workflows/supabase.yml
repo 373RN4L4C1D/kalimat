@@ -20,13 +20,19 @@ jobs:
           version: latest
       - name: Store API key in Supabase
         run: supabase secrets set --remote="$REF" --yes ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}"
-      - name: Deploy function
-        run: supabase functions deploy analyse --remote="$REF" --no-verify-jwt --yes
+      - name: Deploy functions
+        run: supabase functions deploy --remote="$REF" --no-verify-jwt --yes
       - name: Smoke test
         run: |
-          SECRET=$(sed -n "s/.*APP_SECRET = '\(.*\)'.*/\1/p" supabase/functions/analyse/secret.ts)
+          SECRET=$(sed -n "s/.*APP_SECRET = '\(.*\)'.*/\1/p" supabase/functions/_shared/secret.ts)
           curl -sS --max-time 150 -X POST "https://$REF.supabase.co/functions/v1/analyse" \
             -H "content-type: application/json" -H "x-app-secret: $SECRET" \
             -d '{"title":"Test","text":"Ich rufe morgen beim Arzt an. Die Kinder spielen im Garten."}' > out.json
           jq '{error, engine, sentences: [.sentences[]? | {text, ar, words: [.tokens[] | select(.pos!="PUNCT") | "\(.t)=\(.lemma)|\(.ar)|\(.case // .form // "")"]}]}' out.json
           jq -e '.sentences | length == 2' out.json
+          echo "--- extract (pdf)"
+          B64=$(base64 -w0 supabase/tests/sample.pdf)
+          curl -sS --max-time 60 -X POST "https://$REF.supabase.co/functions/v1/extract" \
+            -H "content-type: application/json" -H "x-app-secret: $SECRET" \
+            -d "{\"name\":\"sample.pdf\",\"base64\":\"$B64\"}" | tee ex.json
+          jq -e '.text | test("Meldebescheinigung")' ex.json

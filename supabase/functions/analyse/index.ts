@@ -1,7 +1,7 @@
 // POST { title, text } -> LibraryText (same shape as the bundled library).
 // Splits the text into chunks of sentences, analyses them in parallel with Claude
 // through a forced tool call (strict JSON), then checks and links the result.
-import { APP_SECRET } from './secret.ts';
+import { APP_SECRET } from '../_shared/secret.ts';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_CHARS = 4000;

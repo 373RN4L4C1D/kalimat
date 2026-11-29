@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { analyseAndSave } from '@/lib/ownTexts';
+import { analyseAndSave, importFile } from '@/lib/ownTexts';
 import { C, F, START } from '@/theme';
 
 const MAX = 4000;
@@ -13,6 +13,20 @@ export default function AddText() {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reading, setReading] = useState(false);
+
+  async function pickFile() {
+    setError(null); setReading(true);
+    try {
+      const file = await importFile();
+      if (file) { setText(file.text); if (!title.trim()) setTitle(file.name); }
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      setError(msg === 'EMPTY' ? 'لا يحتوي الملف على نص قابل للقراءة (ربما صورة ممسوحة ضوئيًا).' : `تعذّرت قراءة الملف: ${msg}`);
+    } finally {
+      setReading(false);
+    }
+  }
 
   async function submit() {
     setBusy(true); setError(null);
@@ -42,10 +56,20 @@ export default function AddText() {
         <TextInput style={[s.input, s.de]} value={title} onChangeText={setTitle} placeholder="z. B. Brief vom Jobcenter"
           placeholderTextColor={C.muted} editable={!busy} />
 
+        <Pressable style={s.import} onPress={pickFile} disabled={busy || reading}>
+          {reading ? <ActivityIndicator color={C.accent} /> : <Text style={s.importLabel}>📄 استيراد ملف</Text>}
+        </Pressable>
+        <Text style={s.formats}>PDF · DOCX · ODT · TXT · HTML</Text>
+
         <Text style={s.label}>النص الألماني</Text>
         <TextInput style={[s.input, s.de, s.area]} value={text} onChangeText={setText} multiline textAlignVertical="top"
           placeholder="Füge hier einen deutschen Text ein …" placeholderTextColor={C.muted} editable={!busy} />
         <Text style={[s.count, text.length > MAX && { color: C.f }]}>{text.length} / {MAX}</Text>
+        {text.length > MAX && (
+          <Pressable onPress={() => setText(t => t.slice(0, t.lastIndexOf('.', MAX) + 1 || MAX))}>
+            <Text style={s.trim}>النص طويل جدًا — اقتصر على أول {MAX} حرف</Text>
+          </Pressable>
+        )}
 
         {error && <Text style={s.error}>تعذّر التحليل: {error}</Text>}
 
@@ -82,6 +106,13 @@ const s = StyleSheet.create({
   },
   de: { fontFamily: F.de, textAlign: 'left', writingDirection: 'ltr', direction: 'ltr' },
   area: { minHeight: 240 },
+  import: {
+    borderWidth: 1.5, borderColor: C.accent, borderStyle: 'dashed', borderRadius: 16,
+    paddingVertical: 14, alignItems: 'center', marginTop: 4,
+  },
+  importLabel: { fontFamily: F.arSemi, fontSize: 16, color: C.accent },
+  formats: { fontFamily: F.de, fontSize: 12, color: C.muted, textAlign: 'center', marginBottom: 8 },
+  trim: { fontFamily: F.arSemi, fontSize: 14, color: C.accent, textAlign: START, textDecorationLine: 'underline' },
   count: { fontFamily: F.ar, fontSize: 12, color: C.muted, textAlign: START },
   error: { fontFamily: F.ar, fontSize: 14, color: C.f, textAlign: START },
   button: { backgroundColor: C.accent, borderRadius: 16, paddingVertical: 15, alignItems: 'center', marginTop: 8 },

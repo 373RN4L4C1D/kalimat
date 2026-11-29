@@ -2,3 +2,6 @@ project_id = "vojwmhzuxromftcqkxft"
 
 [functions.analyse]
 verify_jwt = false
+
+[functions.extract]
+verify_jwt = false

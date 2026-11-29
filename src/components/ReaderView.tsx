@@ -7,7 +7,7 @@ import { Pill } from '@/components/Pill';
 import { WordCard } from '@/components/WordCard';
 import type { Sentence, Token } from '@/data/types';
 import { genderOf } from '@/lib/grammar';
-import { say, stopSpeaking } from '@/lib/speech';
+import { onMissingGermanVoice, openVoiceSettings, say, stopSpeaking } from '@/lib/speech';
 import { C, F, START } from '@/theme';
 
 const SIZES = [18, 21, 25];
@@ -33,6 +33,8 @@ export function ReaderView({ title, subtitle, chips = [], sentences, pageKey, fo
   const [fav, setFav] = useState(false);
 
   const scroll = useRef<ScrollViewInstance>(null);
+  const [noVoice, setNoVoice] = useState(false);
+  useEffect(() => onMissingGermanVoice(() => setNoVoice(true)), []);
 
   useEffect(() => () => { stopSpeaking(); }, []);
   useEffect(() => {
@@ -130,6 +132,19 @@ export function ReaderView({ title, subtitle, chips = [], sentences, pageKey, fo
       </ScrollView>
 
       <View style={[s.bottom, { paddingBottom: insets.bottom + 16 }]} pointerEvents="box-none">
+        {noVoice && (
+          <View style={s.voice}>
+            <Text style={s.voiceText}>لا يوجد صوت ألماني على الهاتف، لذلك يُقرأ النص بلكنة أخرى. ثبّت اللغة الألمانية في إعدادات تحويل النص إلى كلام.</Text>
+            <View style={s.voiceRow}>
+              <Pressable onPress={() => { setNoVoice(false); openVoiceSettings(); }} style={s.voiceBtn}>
+                <Text style={s.voiceBtnLabel}>فتح الإعدادات</Text>
+              </Pressable>
+              <Pressable onPress={() => setNoVoice(false)} hitSlop={10}>
+                <Text style={s.voiceLater}>لاحقًا</Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
         {main && (
           <View style={s.cardWrap}>
             <WordCard token={particle ? { ...main, t: `${main.t} … ${particle.t}` } : main}
@@ -184,5 +199,11 @@ const s = StyleSheet.create({
   legendItem: { fontFamily: F.deBold, fontSize: 14 },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, gap: 12 },
   cardWrap: {},
+  voice: { backgroundColor: C.text, borderRadius: 18, padding: 16, gap: 12 },
+  voiceText: { fontFamily: F.ar, fontSize: 15, lineHeight: 24, color: '#fff', textAlign: START },
+  voiceRow: { flexDirection: 'row', alignItems: 'center', gap: 18 },
+  voiceBtn: { backgroundColor: C.accent, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 9 },
+  voiceBtnLabel: { fontFamily: F.arSemi, fontSize: 15, color: '#fff' },
+  voiceLater: { fontFamily: F.ar, fontSize: 15, color: '#fff', opacity: 0.8 },
   pills: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
 });

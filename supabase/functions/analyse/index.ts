@@ -16,7 +16,7 @@ const TOKEN = {
   properties: {
     t: { type: 'string', description: 'exact surface form as in the sentence, punctuation as its own token' },
     pos: { enum: ['NOUN', 'VERB', 'ADJ', 'ADV', 'DET', 'PRON', 'PREP', 'CONJ', 'NUM', 'PART', 'NAME', 'INTJ', 'PUNCT'] },
-    lemma: { type: 'string', description: 'dictionary form; for a separable particle the full verb (an -> anfangen); for articles "der" or "ein"' },
+    lemma: { type: 'string', description: 'REQUIRED dictionary form (Kinder -> Kind, ging -> gehen, im -> in); for a separable particle the full verb (an -> anfangen); for articles "der" or "ein"' },
     ar: { type: 'string', description: 'Modern Standard Arabic meaning in THIS context; for haben/sein used as Perfekt auxiliary: "فعل مساعد للماضي (لا يُترجم وحده)"' },
     parts: {
       type: 'array', description: 'word split into prefix/stem/ending; must join exactly to t; compounds = several stems',
@@ -35,7 +35,7 @@ const TOKEN = {
     contraction: { type: 'array', items: { type: 'string' }, description: 'zum -> ["zu","dem"], im -> ["in","dem"]' },
     note: { type: 'string', description: 'one short grammar note in Arabic (max 20 words), German terms in Latin script' },
   },
-  required: ['t', 'pos'],
+  required: ['t', 'pos', 'lemma', 'ar'],
 };
 
 const TOOL = {
@@ -117,6 +117,7 @@ function clean(sent: any) {
     const tok: any = { ...t, i };
     if (tok.parts && tok.parts.map((p: any) => p.s).join('') !== tok.t) delete tok.parts;
     if (tok.pos !== 'NOUN') { delete tok.plural; }
+    if (!tok.lemma) tok.lemma = tok.t;
     return tok;
   });
   for (const tok of tokens) {
@@ -148,7 +149,7 @@ Deno.serve(async req => {
       level: 'A1',
       category: 'Eigene Texte',
       categoryAr: 'نصوصي',
-      engine: `claude-${MODEL}`,
+      engine: MODEL,
       sentences,
     });
   } catch (e) {

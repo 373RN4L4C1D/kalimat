@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { createBook, paginate } from '@/lib/books';
 import { analyseAndSave, importFile } from '@/lib/ownTexts';
 import { C, F, START } from '@/theme';
 
@@ -14,12 +15,19 @@ export default function AddText() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
+  const [file, setFile] = useState<{ name: string; text: string } | null>(null); // long import, kept out of the text box
+
+  const long = file?.text ?? (text.length > MAX ? text : null); // too long for one analysis: read as a book
+  const pages = useMemo(() => (long ? paginate(long).length : 0), [long]);
 
   async function pickFile() {
     setError(null); setReading(true);
     try {
-      const file = await importFile();
-      if (file) { setText(file.text); if (!title.trim()) setTitle(file.name); }
+      const picked = await importFile();
+      if (picked) {
+        if (picked.text.length > MAX) setFile(picked); else { setFile(null); setText(picked.text); }
+        if (!title.trim()) setTitle(picked.name);
+      }
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       setError(msg === 'EMPTY' ? 'لا يحتوي الملف على نص قابل للقراءة (ربما صورة ممسوحة ضوئيًا).' : `تعذّرت قراءة الملف: ${msg}`);
@@ -31,15 +39,20 @@ export default function AddText() {
   async function submit() {
     setBusy(true); setError(null);
     try {
-      const t = await analyseAndSave(title.trim(), text.trim());
-      router.replace(`/reader/${t.id}`);
+      if (long) {
+        const id = await createBook(title.trim() || file?.name || 'كتاب', long);
+        router.replace(`/book/${id}`);
+      } else {
+        const t = await analyseAndSave(title.trim(), text.trim());
+        router.replace(`/reader/${t.id}`);
+      }
     } catch (e) {
       setError(String(e instanceof Error ? e.message : e));
       setBusy(false);
     }
   }
 
-  const ready = text.trim().length > 0 && text.length <= MAX && !busy;
+  const ready = (long !== null || text.trim().length > 0) && !busy;
 
   return (
     <KeyboardAvoidingView style={s.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -59,28 +72,39 @@ export default function AddText() {
         <Pressable style={s.import} onPress={pickFile} disabled={busy || reading}>
           {reading ? <ActivityIndicator color={C.accent} /> : <Text style={s.importLabel}>📄 استيراد ملف</Text>}
         </Pressable>
-        <Text style={s.formats}>PDF · DOCX · ODT · TXT · HTML</Text>
+        <Text style={s.formats}>PDF · EPUB · DOCX · ODT · TXT · HTML</Text>
 
-        <Text style={s.label}>النص الألماني</Text>
-        <TextInput style={[s.input, s.de, s.area]} value={text} onChangeText={setText} multiline textAlignVertical="top"
-          placeholder="Füge hier einen deutschen Text ein …" placeholderTextColor={C.muted} editable={!busy} />
-        <Text style={[s.count, text.length > MAX && { color: C.f }]}>{text.length} / {MAX}</Text>
-        {text.length > MAX && (
-          <Pressable onPress={() => setText(t => t.slice(0, t.lastIndexOf('.', MAX) + 1 || MAX))}>
-            <Text style={s.trim}>النص طويل جدًا — اقتصر على أول {MAX} حرف</Text>
-          </Pressable>
+        {file ? (
+          <View style={s.book}>
+            <Text style={s.bookIcon}>📖</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={s.bookName} numberOfLines={2}>{file.name}</Text>
+              <Text style={s.bookMeta}>عدد الصفحات: {pages}</Text>
+            </View>
+            <Pressable onPress={() => setFile(null)} hitSlop={12} disabled={busy}>
+              <Text style={s.icon}>×</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <>
+            <Text style={s.label}>النص الألماني</Text>
+            <TextInput style={[s.input, s.de, s.area]} value={text} onChangeText={setText} multiline textAlignVertical="top"
+              placeholder="Füge hier einen deutschen Text ein …" placeholderTextColor={C.muted} editable={!busy} />
+            <Text style={s.count}>{text.length} / {MAX}</Text>
+          </>
         )}
+        {long && <Text style={s.hint}>النص طويل، فيُفتح ككتاب: تُحلَّل كل صفحة عند قراءتها فقط.</Text>}
 
-        {error && <Text style={s.error}>تعذّر التحليل: {error}</Text>}
+        {error && <Text style={s.error}>تعذّر ذلك: {error}</Text>}
 
         <Pressable style={[s.button, !ready && s.buttonOff]} onPress={submit} disabled={!ready}>
           {busy ? (
             <View style={s.busy}>
               <ActivityIndicator color="#fff" />
-              <Text style={s.buttonLabel}>جارٍ التحليل… قد يستغرق دقيقة</Text>
+              <Text style={s.buttonLabel}>{long ? 'جارٍ التحضير…' : 'جارٍ التحليل… قد يستغرق دقيقة'}</Text>
             </View>
           ) : (
-            <Text style={s.buttonLabel}>حلّل النص</Text>
+            <Text style={s.buttonLabel}>{long ? 'افتح ككتاب' : 'حلّل النص'}</Text>
           )}
         </Pressable>
         <Text style={s.hint}>يُحلَّل النص بالذكاء الاصطناعي، وقد تحتوي النتيجة على أخطاء.</Text>
@@ -112,7 +136,13 @@ const s = StyleSheet.create({
   },
   importLabel: { fontFamily: F.arSemi, fontSize: 16, color: C.accent },
   formats: { fontFamily: F.de, fontSize: 12, color: C.muted, textAlign: 'center', marginBottom: 8 },
-  trim: { fontFamily: F.arSemi, fontSize: 14, color: C.accent, textAlign: START, textDecorationLine: 'underline' },
+  book: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.surface,
+    borderRadius: 16, padding: 16, marginTop: 4,
+  },
+  bookIcon: { fontSize: 28 },
+  bookName: { fontFamily: F.deBold, fontSize: 17, color: C.text, textAlign: START, writingDirection: 'ltr' },
+  bookMeta: { fontFamily: F.ar, fontSize: 13, color: C.muted, textAlign: START },
   count: { fontFamily: F.ar, fontSize: 12, color: C.muted, textAlign: START },
   error: { fontFamily: F.ar, fontSize: 14, color: C.f, textAlign: START },
   button: { backgroundColor: C.accent, borderRadius: 16, paddingVertical: 15, alignItems: 'center', marginTop: 8 },

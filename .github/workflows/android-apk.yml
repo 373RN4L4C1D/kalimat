@@ -2,7 +2,7 @@ name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, books]
   workflow_dispatch:
 
 permissions:
@@ -30,15 +30,17 @@ jobs:
       - name: Name APK with version
         run: |
           V=$(node -p "require('./app.json').expo.version")
-          cp android/app/build/outputs/apk/release/app-release.apk "kalimat_v$V.apk"
-          echo "V=$V" >> "$GITHUB_ENV"
+          # builds from other branches get the branch in the name and tag, so they never overwrite main's
+          B="${GITHUB_REF_NAME}"; if [ "$B" = main ]; then N="kalimat_v$V"; T="v$V"; else N="kalimat_${B}_v$V"; T="v$V-$B"; fi
+          cp android/app/build/outputs/apk/release/app-release.apk "$N.apk"
+          echo "V=$V" >> "$GITHUB_ENV"; echo "N=$N" >> "$GITHUB_ENV"; echo "T=$T" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: kalimat_v${{ env.V }}
-          path: kalimat_v*.apk
+          name: ${{ env.N }}
+          path: ${{ env.N }}.apk
       - name: Publish APK as GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$V" "kalimat_v$V.apk" --title "Kalimat v$V" --notes "Test build for Android." --prerelease \
-            || gh release upload "v$V" "kalimat_v$V.apk" --clobber
+          gh release create "$T" "$N.apk" --target "$GITHUB_SHA" --title "$N" --notes "Test build for Android ($GITHUB_REF_NAME)." --prerelease \
+            || gh release upload "$T" "$N.apk" --clobber

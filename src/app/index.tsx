@@ -1,10 +1,14 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LIBRARY } from '@/data/library';
-import { useOwnTexts } from '@/lib/ownTexts';
+import { type BookMeta, deleteBook, useBooks } from '@/lib/books';
+import { deleteOwnText, useOwnTexts } from '@/lib/ownTexts';
+import type { LibraryText } from '@/data/types';
 import { C, F, START } from '@/theme';
+
+type Item = { book?: BookMeta; text?: LibraryText };
 
 const LEVELS = ['الكل', 'نصوصي', 'A1', 'A2'] as const;
 
@@ -12,15 +16,28 @@ export default function Library() {
   const insets = useSafeAreaInsets();
   const [level, setLevel] = useState<(typeof LEVELS)[number]>('الكل');
   const own = useOwnTexts();
+  const books = useBooks();
   useFocusEffect(own.reload);
-  const all = [...own.texts, ...LIBRARY];
-  const texts = all.filter(t =>
-    level === 'الكل' || (level === 'نصوصي' ? t.id.startsWith('own-') : !t.id.startsWith('own-') && t.level === level));
+  useFocusEffect(books.reload);
+  const all: Item[] = [...books.books.map(book => ({ book })), ...[...own.texts, ...LIBRARY].map(text => ({ text }))];
+  const items = all.filter(({ text }) =>
+    level === 'الكل' || (level === 'نصوصي' ? !text || text.id.startsWith('own-') : !!text && !text.id.startsWith('own-') && text.level === level));
+
+  const remove = (item: Item) => {
+    const title = item.book?.title ?? item.text!.title;
+    Alert.alert('حذف', `هل تريد حذف «${title}»؟`, [
+      { text: 'إلغاء', style: 'cancel' },
+      { text: 'حذف', style: 'destructive', onPress: async () => {
+        if (item.book) { await deleteBook(item.book.id); books.reload(); }
+        else { await deleteOwnText(item.text!.id); own.reload(); }
+      } },
+    ]);
+  };
 
   return (
     <FlatList
-      data={texts}
-      keyExtractor={t => t.id}
+      data={items}
+      keyExtractor={i => i.book?.id ?? i.text!.id}
       contentContainerStyle={[s.list, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 32 }]}
       ListHeaderComponent={
         <View style={s.header}>
@@ -38,15 +55,26 @@ export default function Library() {
           </View>
         </View>
       }
-      renderItem={({ item }) => (
-        <Pressable style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]} onPress={() => router.push(`/reader/${item.id}`)}>
+      renderItem={({ item: { book, text } }) => book ? (
+        <Pressable style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]}
+          onPress={() => router.push(`/book/${book.id}`)} onLongPress={() => remove({ book })}>
           <View style={s.cardTop}>
-            {!item.id.startsWith('own-') && <Text style={s.level}>{item.level}</Text>}
-            <Text style={s.category}>{item.categoryAr}</Text>
+            <Text style={s.category}>📖 كتاب</Text>
           </View>
-          <Text style={s.title}>{item.title}</Text>
-          <Text style={s.titleAr}>{item.titleAr}</Text>
-          <Text style={s.meta}>{item.sentences.length} جمل</Text>
+          <Text style={s.title}>{book.title}</Text>
+          <Text style={s.meta}>صفحة {book.last + 1} من {book.pages}</Text>
+        </Pressable>
+      ) : (
+        <Pressable style={({ pressed }) => [s.card, pressed && { opacity: 0.85 }]}
+          onPress={() => router.push(`/reader/${text!.id}`)}
+          onLongPress={text!.id.startsWith('own-') ? () => remove({ text }) : undefined}>
+          <View style={s.cardTop}>
+            {!text!.id.startsWith('own-') && <Text style={s.level}>{text!.level}</Text>}
+            <Text style={s.category}>{text!.categoryAr}</Text>
+          </View>
+          <Text style={s.title}>{text!.title}</Text>
+          <Text style={s.titleAr}>{text!.titleAr}</Text>
+          <Text style={s.meta}>{text!.sentences.length} جمل</Text>
         </Pressable>
       )}
     />

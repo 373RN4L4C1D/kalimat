@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { useCallback, useEffect, useState } from 'react';
 import type { LibraryText } from '@/data/types';
 import { LIBRARY } from '@/data/library';
+import { epubText } from './epub';
 import { ANALYSE_URL, APP_SECRET, EXTRACT_URL } from './config';
 
 const KEY = 'ownTexts.v1';
@@ -25,8 +26,8 @@ export async function deleteOwnText(id: string) {
   await saveAll((await loadOwnTexts()).filter(t => t.id !== id));
 }
 
-/** Sends the text to the analysis function and stores the result on the phone. */
-export async function analyseAndSave(title: string, text: string): Promise<LibraryText> {
+/** Sends a short text (max 4000 characters) to the analysis function. */
+export async function analyse(title: string, text: string): Promise<LibraryText> {
   const res = await fetch(ANALYSE_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-app-secret': APP_SECRET },
@@ -34,7 +35,12 @@ export async function analyseAndSave(title: string, text: string): Promise<Libra
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body.sentences) throw new Error(body.error ?? `HTTP ${res.status}`);
-  const result = body as LibraryText;
+  return body as LibraryText;
+}
+
+/** Analyses the text and stores the result on the phone. */
+export async function analyseAndSave(title: string, text: string): Promise<LibraryText> {
+  const result = await analyse(title, text);
   await saveAll([result, ...(await loadOwnTexts())]);
   return result;
 }
@@ -62,7 +68,7 @@ export function useText(id: string | undefined) {
 const TYPES = [
   'text/plain', 'text/markdown', 'text/html', 'application/pdf',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  'application/vnd.oasis.opendocument.text',
+  'application/vnd.oasis.opendocument.text', 'application/epub+zip',
 ];
 
 function toBase64(buf: ArrayBuffer) {
@@ -78,6 +84,12 @@ export async function importFile(): Promise<{ name: string; text: string } | nul
   if (picked.canceled) return null;
   const asset = picked.assets[0];
   const buf = Platform.OS === 'web' && asset.file ? await asset.file.arrayBuffer() : await new FsFile(asset.uri).arrayBuffer();
+  const name = asset.name.replace(/\.[^.]+$/, '');
+  if (/\.epub$/i.test(asset.name)) { // read on the phone, no upload
+    const book = epubText(new Uint8Array(buf));
+    if (!book.text) throw new Error('EMPTY');
+    return { name: book.title || name, text: book.text };
+  }
   const res = await fetch(EXTRACT_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-app-secret': APP_SECRET },
@@ -87,5 +99,5 @@ export async function importFile(): Promise<{ name: string; text: string } | nul
   if (!res.ok || typeof body.text !== 'string') {
     throw new Error(body.code === 'empty' ? 'EMPTY' : body.error ?? `HTTP ${res.status}`);
   }
-  return { name: asset.name.replace(/\.[^.]+$/, ''), text: body.text };
+  return { name, text: body.text };
 }

@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Kalimat",
+    "name": "Kalimat Books",
     "slug": "kalimat",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.kalimat"
+      "bundleIdentifier": "app.kalimat.books"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,12 +18,12 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.kalimat"
+      "package": "app.kalimat.books"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "kalimat",
+    "scheme": "kalimat-books",
     "plugins": [
       "expo-router",
       "expo-status-bar",

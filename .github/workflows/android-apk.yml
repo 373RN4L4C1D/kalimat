@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -33,3 +36,9 @@ jobs:
         with:
           name: kalimat_v${{ env.V }}
           path: kalimat_v*.apk
+      - name: Publish APK as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$V" "kalimat_v$V.apk" --title "Kalimat v$V" --notes "Test build for Android." --prerelease \
+            || gh release upload "v$V" "kalimat_v$V.apk" --clobber

@@ -134,6 +134,10 @@ def build_sentence(src, ar):
         if tok.get("sep"):
             verb = next(o for o in sent if o["lemma"] == tok["lemma"] and o is not tok and "form" in o)
             tok["sepOf"] = verb["i"]; verb["sepPart"] = tok["i"]
+    if any(o.get("form") == "Part" for o in sent):  # Perfekt: haben/sein only carry tense
+        for tok in sent:
+            if tok.get("lemma") in ("haben", "sein") and tok.get("form") in TENSE_AR:
+                tok["ar"] = "فعل مساعد للماضي (لا يُترجم وحده)"
     for tok in sent:
         if tok["pos"] != "PUNCT" and (n := note(tok, sent)): tok["note"] = n
     text = "".join(("" if tok["t"] in PUNCT or k == 0 else " ") + tok["t"] for k, tok in enumerate(sent))

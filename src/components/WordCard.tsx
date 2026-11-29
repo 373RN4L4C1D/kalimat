@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Token } from '@/data/types';
 import { headword } from '@/lib/grammar';
 import { say } from '@/lib/speech';
-import { C, F } from '@/theme';
+import { C, F, START } from '@/theme';
 
 /** Small card for the tapped word: German word, Arabic meaning, Listen, Details. */
 export function WordCard({ token, onDetails, onClose }: { token: Token; onDetails: () => void; onClose: () => void }) {
@@ -33,8 +33,8 @@ const s = StyleSheet.create({
   },
   close: { position: 'absolute', top: 8, left: 12, zIndex: 1 },
   closeX: { fontSize: 24, color: C.muted },
-  de: { fontFamily: F.deBold, fontSize: 24, color: C.accent, textAlign: 'right', writingDirection: 'ltr' },
-  ar: { fontFamily: F.arSemi, fontSize: 20, color: C.text, textAlign: 'right' },
+  de: { fontFamily: F.deBold, fontSize: 24, color: C.accent, textAlign: START, writingDirection: 'ltr' },
+  ar: { fontFamily: F.arSemi, fontSize: 20, color: C.text, textAlign: START },
   row: { flexDirection: 'row', gap: 10, marginTop: 8 },
   btn: { flex: 1, borderRadius: 14, paddingVertical: 11, alignItems: 'center' },
   ghost: { backgroundColor: C.surface },

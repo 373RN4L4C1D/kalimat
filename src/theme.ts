@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const C = {
   bg: '#FFFFFF',
   surface: '#F4F5F7',
@@ -27,3 +29,7 @@ export const F = {
 };
 
 export const ARTICLE = { m: 'der', f: 'die', n: 'das' } as const;
+
+// Inside the rtl UI, native platforms treat textAlign left/right as start/end; web does not.
+export const START: 'left' | 'right' = Platform.OS === 'web' ? 'right' : 'left';
+export const END: 'left' | 'right' = Platform.OS === 'web' ? 'left' : 'right';

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LIBRARY } from '@/data/library';
-import { C, F } from '@/theme';
+import { C, F, START } from '@/theme';
 
 const LEVELS = ['الكل', 'A1', 'A2'] as const;
 
@@ -48,8 +48,8 @@ export default function Library() {
 const s = StyleSheet.create({
   list: { paddingHorizontal: 20, gap: 14 },
   header: { gap: 6, marginBottom: 10 },
-  brand: { fontFamily: F.arBold, fontSize: 40, color: C.accent, textAlign: 'right' },
-  tagline: { fontFamily: F.ar, fontSize: 16, color: C.muted, textAlign: 'right' },
+  brand: { fontFamily: F.arBold, fontSize: 40, color: C.accent, textAlign: START },
+  tagline: { fontFamily: F.ar, fontSize: 16, color: C.muted, textAlign: START },
   chips: { flexDirection: 'row', gap: 8, marginTop: 14 },
   chip: { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 999, backgroundColor: C.surface },
   chipOn: { backgroundColor: C.pill },
@@ -62,7 +62,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, overflow: 'hidden',
   },
   category: { fontFamily: F.ar, fontSize: 13, color: C.muted },
-  title: { fontFamily: F.deBold, fontSize: 22, color: C.text, textAlign: 'right', writingDirection: 'ltr' },
-  titleAr: { fontFamily: F.ar, fontSize: 15, color: C.muted, textAlign: 'right' },
-  meta: { fontFamily: F.ar, fontSize: 12, color: C.muted, textAlign: 'right', marginTop: 4 },
+  title: { fontFamily: F.deBold, fontSize: 22, color: C.text, textAlign: START, writingDirection: 'ltr' },
+  titleAr: { fontFamily: F.ar, fontSize: 15, color: C.muted, textAlign: START },
+  meta: { fontFamily: F.ar, fontSize: 12, color: C.muted, textAlign: START, marginTop: 4 },
 });

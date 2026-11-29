@@ -2,7 +2,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import type { Token } from '@/data/types';
 import { CASE_AR, FORM_AR, GENDER_AR, PERSON_AR, POS_AR, headword } from '@/lib/grammar';
 import { say } from '@/lib/speech';
-import { ARTICLE, C, F } from '@/theme';
+import { ARTICLE, C, END, F, START } from '@/theme';
 
 const PART_AR = { prefix: 'بادئة', stem: 'جذر', ending: 'نهاية' } as const;
 
@@ -98,16 +98,16 @@ const s = StyleSheet.create({
   keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 10, height: 10, borderRadius: 5 },
   keyLabel: { fontFamily: F.ar, fontSize: 13, color: C.muted },
-  meaning: { fontFamily: F.arBold, fontSize: 24, color: C.text, textAlign: 'right' },
+  meaning: { fontFamily: F.arBold, fontSize: 24, color: C.text, textAlign: START },
   table: { backgroundColor: C.surface, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 6 },
   row: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12,
     paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line,
   },
-  rowLabel: { fontFamily: F.ar, fontSize: 14, color: C.muted, textAlign: 'right' },
-  rowValue: { fontFamily: F.arSemi, fontSize: 15, color: C.text, flexShrink: 1, textAlign: 'left' },
+  rowLabel: { fontFamily: F.ar, fontSize: 14, color: C.muted, textAlign: START },
+  rowValue: { fontFamily: F.arSemi, fontSize: 15, color: C.text, flexShrink: 1, textAlign: END },
   latin: { fontFamily: F.deBold, writingDirection: 'ltr' },
-  note: { fontFamily: F.ar, fontSize: 15, lineHeight: 26, color: C.text, textAlign: 'right' },
+  note: { fontFamily: F.ar, fontSize: 15, lineHeight: 26, color: C.text, textAlign: START },
   buttons: { flexDirection: 'row', gap: 10, marginTop: 6 },
   btn: { flex: 1, borderRadius: 14, paddingVertical: 12, alignItems: 'center' },
   ghost: { backgroundColor: C.surface },

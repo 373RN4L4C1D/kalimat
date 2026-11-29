@@ -9,7 +9,7 @@ import { LIBRARY } from '@/data/library';
 import type { Sentence, Token } from '@/data/types';
 import { genderOf } from '@/lib/grammar';
 import { say, stopSpeaking } from '@/lib/speech';
-import { C, F } from '@/theme';
+import { C, F, START } from '@/theme';
 
 const SIZES = [18, 21, 25];
 type Sel = { s: number; i: number } | null;
@@ -164,7 +164,7 @@ const s = StyleSheet.create({
   block: { gap: 6, paddingBottom: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   blockRow: { flexDirection: 'row', direction: 'ltr', alignItems: 'flex-start', gap: 10 },
   play: { fontSize: 14, color: C.accent, paddingTop: 8 },
-  ar: { fontFamily: F.ar, fontSize: 16, lineHeight: 28, color: C.muted, textAlign: 'right' },
+  ar: { fontFamily: F.ar, fontSize: 16, lineHeight: 28, color: C.muted, textAlign: START },
   legend: { flexDirection: 'row', gap: 14, direction: 'ltr', marginTop: 4 },
   legendItem: { fontFamily: F.deBold, fontSize: 14 },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, gap: 12 },

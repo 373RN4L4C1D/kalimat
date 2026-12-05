@@ -67,13 +67,21 @@ export default function AddText() {
 
       <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + 24 }]} keyboardShouldPersistTaps="handled">
         <Text style={s.label}>العنوان (اختياري)</Text>
-        <TextInput style={[s.input, s.de]} value={title} onChangeText={setTitle} placeholder="z. B. Brief vom Jobcenter"
-          placeholderTextColor={C.muted} editable={!busy} />
+        <TextInput style={[s.input, title ? s.de : s.ar]} value={title} onChangeText={setTitle}
+          placeholder="مثلًا: رسالة من مكتب العمل" placeholderTextColor={C.muted} editable={!busy} />
 
         <Pressable style={s.import} onPress={pickFile} disabled={busy || reading}>
           {reading ? <ActivityIndicator color={C.accent} /> : <Text style={s.importLabel}>📄 استيراد ملف</Text>}
         </Pressable>
         <Text style={s.formats}>PDF · EPUB · DOCX · ODT · TXT · HTML</Text>
+
+        {!file && (
+          <View style={s.or}>
+            <View style={s.orLine} />
+            <Text style={s.orText}>أو</Text>
+            <View style={s.orLine} />
+          </View>
+        )}
 
         {file ? (
           <View style={s.book}>
@@ -88,9 +96,9 @@ export default function AddText() {
           </View>
         ) : (
           <>
-            <Text style={s.label}>النص الألماني</Text>
-            <TextInput style={[s.input, s.de, s.area]} value={text} onChangeText={setText} multiline textAlignVertical="top"
-              placeholder="Füge hier einen deutschen Text ein …" placeholderTextColor={C.muted} editable={!busy} />
+            <Text style={s.label}>الصق النص الألماني</Text>
+            <TextInput style={[s.input, text ? s.de : s.ar, s.area]} value={text} onChangeText={setText} multiline
+              textAlignVertical="top" placeholder="الصق النص هنا أو اكتبه…" placeholderTextColor={C.muted} editable={!busy} />
             <Text style={s.count}>{text.length} / {MAX}</Text>
           </>
         )}
@@ -130,7 +138,11 @@ const s = StyleSheet.create({
     fontSize: 17, color: C.text, marginBottom: 6,
   },
   de: { fontFamily: F.de, textAlign: 'left', writingDirection: 'ltr', direction: 'ltr' },
+  ar: { fontFamily: F.ar, textAlign: START },
   area: { minHeight: 240 },
+  or: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 6 },
+  orLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: C.line },
+  orText: { fontFamily: F.arSemi, fontSize: 15, color: C.muted },
   import: {
     borderWidth: 1.5, borderColor: C.accent, borderStyle: 'dashed', borderRadius: 16,
     paddingVertical: 14, alignItems: 'center', marginTop: 4,

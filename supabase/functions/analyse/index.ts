@@ -4,7 +4,7 @@
 import { APP_SECRET } from '../_shared/secret.ts';
 import { analyseText } from '../_shared/analyseText.ts';
 
-const MODEL = 'claude-haiku-5-5';
+const MODEL = 'claude-sonnet-5-5'; // more accurate meanings in context than Haiku
 const MAX_CHARS = 4000;
 const CORS = {
   'Access-Control-Allow-Origin': '*',

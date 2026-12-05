@@ -28,7 +28,7 @@ export function parseSource(raw: string): { meta: Meta; text: string } {
   return { meta, text: m[2].trim() };
 }
 
-async function analysePage(title: string, text: string, tries = 3): Promise<any[]> {
+async function analysePage(title: string, text: string, tries = 4): Promise<any[]> {
   for (let k = 1; ; k++) {
     try {
       const res = await fetch(URL_, {
@@ -41,7 +41,8 @@ async function analysePage(title: string, text: string, tries = 3): Promise<any[
       return body.sentences;
     } catch (e) {
       if (k >= tries) throw e;
-      console.log(`  retry ${k}: ${e}`);
+      console.log(`  retry ${k}: ${String(e).slice(0, 160)}`);
+      await new Promise(r => setTimeout(r, 15000 * k));
     }
   }
 }
@@ -60,9 +61,9 @@ async function main() {
       const pages = paginate(text);
       console.log(`${meta.id}: analysing ${pages.length} pages`);
       const analysed: any[][] = [];
-      for (let i = 0; i < pages.length; i += 3) { // three pages at a time
-        analysed.push(...await Promise.all(pages.slice(i, i + 3).map((p, j) => analysePage(`${meta.title} · ${i + j + 1}`, p))));
-        console.log(`  ${Math.min(i + 3, pages.length)}/${pages.length}`);
+      for (let i = 0; i < pages.length; i++) { // one page at a time: the API allows few parallel requests
+        analysed.push(await analysePage(`${meta.title} · ${i + 1}`, pages[i]));
+        console.log(`  ${i + 1}/${pages.length}`);
       }
       doc = { ...meta, hash, words: text.split(/\s+/).length, pages: analysed };
       writeFileSync(outFile, JSON.stringify(doc));

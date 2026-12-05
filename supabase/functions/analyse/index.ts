@@ -74,7 +74,23 @@ Rules:
 
 /** Raw JSON answer of the model; shape is checked in analyseText. */
 async function ask(sentences: string[]): Promise<unknown> {
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
+  for (let attempt = 0; ; attempt++) {
+    const res = await call(sentences);
+    // too many requests at once (429) or overloaded (529): wait and try again
+    if ((res.status === 429 || res.status === 529) && attempt < 5) {
+      const wait = Number(res.headers.get('retry-after')) || 2 ** attempt;
+      await res.body?.cancel();
+      await new Promise(r => setTimeout(r, Math.min(wait, 20) * 1000 + Math.random() * 1000));
+      continue;
+    }
+    if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
+    const data = await res.json();
+    return data.content?.find((b: any) => b.type === 'text')?.text ?? null; // JSON string, parsed in analyseText
+  }
+}
+
+function call(sentences: string[]) {
+  return fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'x-api-key': Deno.env.get('ANTHROPIC_API_KEY')!,
@@ -89,9 +105,6 @@ async function ask(sentences: string[]): Promise<unknown> {
       messages: [{ role: 'user', content: `${sentences.length} lines, return exactly ${sentences.length} sentences:\n` + sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
     }),
   });
-  if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
-  const data = await res.json();
-  return data.content?.find((b: any) => b.type === 'text')?.text ?? null; // JSON string, parsed in analyseText
 }
 
 Deno.serve(async req => {

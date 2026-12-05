@@ -1,6 +1,6 @@
 // POST { title, text } -> LibraryText (same shape as the bundled library).
 // Splits the text into chunks of sentences, analyses them in parallel with Claude
-// through a forced tool call (strict JSON), then checks and links the result.
+// (structured JSON output against SCHEMA), then checks and links the result.
 import { APP_SECRET } from '../_shared/secret.ts';
 import { analyseText } from '../_shared/analyseText.ts';
 
@@ -20,7 +20,7 @@ const TOKEN = {
     ar: { type: 'string', description: 'Modern Standard Arabic meaning in THIS context; for haben/sein used as Perfekt auxiliary: "فعل مساعد للماضي (لا يُترجم وحده)"' },
     parts: {
       type: 'array', description: 'word split into prefix/stem/ending; must join exactly to t; compounds = several stems',
-      items: { type: 'object', properties: { s: { type: 'string' }, role: { enum: ['prefix', 'stem', 'ending'] } }, required: ['s', 'role'] },
+      items: { type: 'object', properties: { s: { type: 'string' }, role: { enum: ['prefix', 'stem', 'ending'] } }, required: ['s', 'role'], additionalProperties: false },
     },
     gender: { enum: ['m', 'f', 'n'] },
     plural: { type: ['string', 'null'], description: 'nouns: plural form without article, null if none' },
@@ -36,29 +36,28 @@ const TOKEN = {
     note: { type: 'string', description: 'one short grammar note in Arabic (max 20 words), German terms in Latin script' },
   },
   required: ['t', 'pos', 'lemma', 'ar'],
+  additionalProperties: false,
 };
 
-const TOOL = {
-  name: 'analysis',
-  description: 'Word-by-word analysis of German sentences for Arabic-speaking learners.',
-  input_schema: {
-    type: 'object',
-    properties: {
-      sentences: {
-        type: 'array',
-        items: {
-          type: 'object',
-          properties: {
-            text: { type: 'string' },
-            ar: { type: 'string', description: 'natural Modern Standard Arabic translation' },
-            tokens: { type: 'array', items: TOKEN },
-          },
-          required: ['text', 'ar', 'tokens'],
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    sentences: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          text: { type: 'string' },
+          ar: { type: 'string', description: 'natural Modern Standard Arabic translation' },
+          tokens: { type: 'array', items: TOKEN },
         },
+        required: ['text', 'ar', 'tokens'],
+        additionalProperties: false,
       },
     },
-    required: ['sentences'],
   },
+  required: ['sentences'],
+  additionalProperties: false,
 };
 
 const SYSTEM = `You analyse German text for Arabic-speaking learners (A1-C1).
@@ -73,7 +72,7 @@ Rules:
 - parts only when the word has a prefix, ending or is a compound; parts must join exactly to t.
 - Notes: short, Arabic, useful for a learner (case reason, separable verb, Perfekt auxiliary, plural form).`;
 
-/** Raw tool input from the model; shape is checked in analyseText. */
+/** Raw JSON answer of the model; shape is checked in analyseText. */
 async function ask(sentences: string[]): Promise<unknown> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -86,14 +85,13 @@ async function ask(sentences: string[]): Promise<unknown> {
       model: MODEL,
       max_tokens: 16000,
       system: SYSTEM,
-      tools: [TOOL],
-      tool_choice: { type: 'tool', name: 'analysis' },
+      output_config: { format: { type: 'json_schema', schema: SCHEMA } },
       messages: [{ role: 'user', content: `${sentences.length} lines, return exactly ${sentences.length} sentences:\n` + sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
     }),
   });
   if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  return data.content?.find((b: any) => b.type === 'tool_use')?.input ?? null;
+  return data.content?.find((b: any) => b.type === 'text')?.text ?? null; // JSON string, parsed in analyseText
 }
 
 Deno.serve(async req => {

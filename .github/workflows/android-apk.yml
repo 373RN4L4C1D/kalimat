@@ -3,6 +3,7 @@ name: Android APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['library/**', 'tools/library/**', '.github/workflows/library.yml', 'supabase/**']
   workflow_dispatch:
 
 permissions:

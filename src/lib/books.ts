@@ -2,41 +2,23 @@
 // (plus the next one in the background) and then kept on the phone, so it is never paid for twice.
 //
 // Storage: the small book list lives in AsyncStorage; page texts and analysed pages are files
-// in documents/books/<id>/ (AsyncStorage on web, where there is no file system).
+// in documents/books/<id>/ (see store.ts).
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Directory, File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useState } from 'react';
-import { Platform } from 'react-native';
 import type { Sentence } from '@/data/types';
 import { analyse } from './ownTexts';
 import { paginate } from './paginate.ts';
+import { readJson, removeAll, writeJson } from './store';
 
 export interface BookMeta { id: string; title: string; pages: number; last: number; words: number }
 
 const LIST = 'books.v1';
 const PAGE = (n: number) => `p${n}.v2`; // v2: analysed with one result per sentence (older pages are re-analysed)
-const web = Platform.OS === 'web';
 
 // ---- storage
 
-const fileOf = (id: string, name: string) => new File(Paths.document, 'books', id, `${name}.json`);
-
-async function read<T>(id: string, name: string): Promise<T | null> {
-  try {
-    if (web) return JSON.parse((await AsyncStorage.getItem(`book:${id}/${name}`)) ?? 'null');
-    const f = fileOf(id, name);
-    return f.exists ? JSON.parse(await f.text()) : null;
-  } catch {
-    return null;
-  }
-}
-
-async function write(id: string, name: string, value: unknown) {
-  const json = JSON.stringify(value);
-  if (web) return AsyncStorage.setItem(`book:${id}/${name}`, json);
-  new Directory(Paths.document, 'books', id).create({ intermediates: true, idempotent: true });
-  await fileOf(id, name).write(json);
-}
+const read = <T,>(id: string, name: string) => readJson<T>('books', id, name);
+const write = (id: string, name: string, value: unknown) => writeJson('books', id, name, value);
 
 export async function loadBooks(): Promise<BookMeta[]> {
   try {
@@ -53,13 +35,7 @@ async function saveBooks(books: BookMeta[]) {
 export async function deleteBook(id: string) {
   await saveBooks((await loadBooks()).filter(b => b.id !== id));
   raw.delete(id);
-  if (web) {
-    const keys = (await AsyncStorage.getAllKeys()).filter(k => k.startsWith(`book:${id}/`));
-    await AsyncStorage.multiRemove(keys);
-  } else {
-    const dir = new Directory(Paths.document, 'books', id);
-    if (dir.exists) dir.delete();
-  }
+  await removeAll('books', id);
 }
 
 export async function setLastPage(id: string, last: number) {

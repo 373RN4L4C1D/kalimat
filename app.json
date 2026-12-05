@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kalimat",
     "slug": "kalimat",
-    "version": "0.5.4",
+    "version": "0.6.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "app.kalimat",
-      "versionCode": 504
+      "versionCode": 600
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -1,6 +1,6 @@
 {
   "name": "kalimat",
-  "version": "0.5.4",
+  "version": "0.6.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",

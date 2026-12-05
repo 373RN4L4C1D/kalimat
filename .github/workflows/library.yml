@@ -1,0 +1,34 @@
+name: Publish library
+
+# A new or changed text in library/src is analysed once and published to library/texts.
+# The app reads library/index.json and library/texts/*.json from raw.githubusercontent.com.
+on:
+  push:
+    branches: [main]
+    paths: ['library/src/**', 'tools/library/publish.ts']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: library
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-strip-types --no-warnings tools/library/publish.ts
+      - name: Commit analysed texts
+        run: |
+          git config user.name "kalimat-bot"
+          git config user.email "kalimat-bot@users.noreply.github.com"
+          git add library/index.json library/texts
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Library: publish analysed texts"
+          git pull --rebase -q origin main
+          git push origin HEAD:main

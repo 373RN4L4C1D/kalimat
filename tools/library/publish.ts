@@ -51,13 +51,16 @@ async function main() {
   mkdirSync(OUT, { recursive: true });
   const files = readdirSync(SRC).filter(f => f.endsWith('.md')).sort();
   const index: any[] = [];
+  const failed: string[] = [];
+  let noCredit = false;
   for (const file of files) {
     const raw = readFileSync(SRC + file, 'utf8');
     const { meta, text } = parseSource(raw);
     const hash = createHash('sha256').update(raw).digest('hex').slice(0, 12);
     const outFile = `${OUT}${meta.id}.json`;
     let doc = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : null;
-    if (doc?.hash !== hash) {
+    if (doc?.hash !== hash) try {
+      if (noCredit) throw new Error('skipped: no API credit');
       const pages = paginate(text);
       console.log(`${meta.id}: analysing ${pages.length} pages`);
       const analysed: any[][] = [];
@@ -67,15 +70,22 @@ async function main() {
       }
       doc = { ...meta, hash, words: text.split(/\s+/).length, pages: analysed };
       writeFileSync(outFile, JSON.stringify(doc));
+    } catch (e) {
+      // keep what is done; this text is tried again in the next run
+      console.log(`${meta.id}: FAILED ${String(e).slice(0, 200)}`);
+      failed.push(meta.id);
+      if (/credit balance/.test(String(e))) noCredit = true; // don't try the other changed texts
+      continue;
     } else console.log(`${meta.id}: unchanged`);
     const { pages, ...entry } = doc;
     index.push({ ...entry, ...meta, pages: pages.length });
   }
-  const ids = new Set(index.map(e => e.id));
-  for (const f of readdirSync(OUT)) if (!ids.has(f.replace(/\.json$/, ''))) rmSync(OUT + f);
+  const sources = new Set(files.map(f => parseSource(readFileSync(SRC + f, 'utf8')).meta.id));
+  for (const f of readdirSync(OUT)) if (!sources.has(f.replace(/\.json$/, ''))) rmSync(OUT + f); // deleted sources only
   index.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   writeFileSync(`${ROOT}index.json`, JSON.stringify(index, null, 1) + '\n');
   console.log(`index: ${index.length} texts`);
+  if (failed.length) { console.log(`not published yet: ${failed.join(', ')}`); process.exitCode = 1; }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

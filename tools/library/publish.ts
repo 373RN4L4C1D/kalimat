@@ -9,7 +9,7 @@ const ROOT = new URL('../../library/', import.meta.url).pathname;
 const SRC = `${ROOT}src/`, OUT = `${ROOT}texts/`;
 const config = readFileSync(new URL('../../src/lib/config.ts', import.meta.url), 'utf8');
 const URL_ = /ANALYSE_URL = '([^']+)'/.exec(config)![1];
-const SECRET = /APP_SECRET = '([^']+)'/.exec(config)![1];
+const SECRET = process.env.APP_SECRET ?? ''; // set by CI (library.yml)
 const FIELDS = ['id', 'title', 'titleAr', 'level', 'category', 'categoryAr'] as const;
 
 export type Meta = Record<(typeof FIELDS)[number], string> & { order: number };

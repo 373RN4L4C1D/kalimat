@@ -24,13 +24,27 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - name: Store API key in Supabase
-        run: supabase secrets set --remote="$REF" --yes ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}"
+      - name: Derive app secret
+        # never in the repo: derived from a GitHub secret, identical in all workflows
+        run: |
+          S=$(printf 'kalimat-app-secret-v1:%s' "$SUPABASE_ACCESS_TOKEN" | sha256sum | cut -c1-48)
+          echo "::add-mask::$S"
+          echo "APP_SECRET=$S" >> "$GITHUB_ENV"
+          echo "EXPO_PUBLIC_APP_SECRET=$S" >> "$GITHUB_ENV"
+      - name: Apply database schema (daily limit)
+        run: |
+          jq -Rs '{query: .}' supabase/schema.sql > q.json
+          curl -sSf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "content-type: application/json" -d @q.json
+      - name: Store secrets in Supabase
+        run: supabase secrets set --remote="$REF" --yes ANTHROPIC_API_KEY="${{ secrets.ANTHROPIC_API_KEY }}" APP_SECRET="$APP_SECRET"
       - name: Deploy functions
         run: supabase functions deploy --remote="$REF" --no-verify-jwt --yes
       - name: Smoke test
         run: |
-          SECRET=$(sed -n "s/.*APP_SECRET = '\(.*\)'.*/\1/p" supabase/functions/_shared/secret.ts)
+          SECRET="$APP_SECRET"
+          echo "--- without secret: must be refused"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$REF.supabase.co/functions/v1/analyse" -H 'content-type: application/json' -H 'x-app-secret: old' -d '{"text":"Hallo."}')" = 401
           curl -sS --max-time 150 -X POST "https://$REF.supabase.co/functions/v1/analyse" \
             -H "content-type: application/json" -H "x-app-secret: $SECRET" \
             -d '{"title":"Test","text":"Ich rufe morgen beim Arzt an. Die Kinder spielen im Garten."}' > out.json

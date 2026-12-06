@@ -34,6 +34,7 @@ export async function analyse(title: string, text: string): Promise<LibraryText>
     body: JSON.stringify({ title, text }),
   });
   const body = await res.json().catch(() => ({}));
+  if (body.code === 'quota') throw new Error('تم بلوغ الحدّ اليومي للتحليل. حاول مرة أخرى غدًا.');
   if (!res.ok || !body.sentences) throw new Error(body.error ?? `HTTP ${res.status}`);
   return body as LibraryText;
 }

@@ -1,6 +1,7 @@
-// Backend for analysing the user's own texts (Supabase Edge Function).
-export const ANALYSE_URL = 'https://vojwmhzuxromftcqkxft.supabase.co/functions/v1/analyse';
-// Shared with the function so random visitors can't spend the API credit.
-// Injected at build time (CI derives it from a GitHub secret); never committed.
-export const APP_SECRET = process.env.EXPO_PUBLIC_APP_SECRET ?? '';
-export const EXTRACT_URL = 'https://vojwmhzuxromftcqkxft.supabase.co/functions/v1/extract';
+// Supabase project: analysis functions, Google sign-in, backup of own texts.
+export const SUPABASE_URL = 'https://vojwmhzuxromftcqkxft.supabase.co';
+// Public (publishable) key: safe in the app, access is limited by sign-in and row-level security.
+// Injected at build time by CI from the Supabase project.
+export const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
+export const ANALYSE_URL = `${SUPABASE_URL}/functions/v1/analyse`;
+export const EXTRACT_URL = `${SUPABASE_URL}/functions/v1/extract`;

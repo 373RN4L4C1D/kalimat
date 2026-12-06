@@ -4,6 +4,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createBook } from '@/lib/books';
 import { paginate } from '@/lib/paginate';
+import { signInWithGoogle, signOut, useSession } from '@/lib/auth';
 import { analyseAndSave, importFile } from '@/lib/ownTexts';
 import { C, F, START } from '@/theme';
 
@@ -20,6 +21,14 @@ export default function AddText() {
 
   const long = file?.text ?? (text.length > MAX ? text : null); // too long for one analysis: read as a book
   const pages = useMemo(() => (long ? paginate(long).length : 0), [long]);
+  const session = useSession();
+  const [signing, setSigning] = useState(false);
+
+  async function signIn() {
+    setError(null); setSigning(true);
+    try { await signInWithGoogle(); } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    setSigning(false);
+  }
 
   async function pickFile() {
     setError(null); setReading(true);
@@ -66,6 +75,22 @@ export default function AddText() {
       </View>
 
       <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + 24 }]} keyboardShouldPersistTaps="handled">
+        {session === null ? (
+          <View style={s.login}>
+            <Text style={s.loginText}>
+              لتحليل نصوصك الخاصة، سجّلي الدخول مرة واحدة بحساب Google. تُحفظ نصوصك أيضًا بشكل خاص على الإنترنت، فلا تضيع إذا غيّرتِ هاتفك.
+            </Text>
+            <Pressable style={s.loginBtn} onPress={signIn} disabled={signing}>
+              {signing ? <ActivityIndicator color="#fff" /> : <Text style={s.loginLabel}>تسجيل الدخول بحساب Google</Text>}
+            </Pressable>
+            {error && <Text style={s.error}>تعذّر ذلك: {error}</Text>}
+          </View>
+        ) : session && (
+          <Text style={s.account} numberOfLines={1}>
+            {session.user.email} · <Text style={s.signOut} onPress={() => signOut()}>تسجيل الخروج</Text>
+          </Text>
+        )}
+        {session && (<>
         <Text style={s.label}>العنوان (اختياري)</Text>
         <TextInput style={[s.input, title ? s.de : s.ar]} value={title} onChangeText={setTitle}
           placeholder="مثلًا: رسالة من مكتب العمل" placeholderTextColor={C.muted} editable={!busy} />
@@ -117,6 +142,7 @@ export default function AddText() {
           )}
         </Pressable>
         <Text style={s.hint}>يُحلَّل النص بالذكاء الاصطناعي، وقد تحتوي النتيجة على أخطاء.</Text>
+        </>)}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -157,6 +183,12 @@ const s = StyleSheet.create({
   bookName: { fontFamily: F.deBold, fontSize: 17, color: C.text, textAlign: START, writingDirection: 'ltr' },
   bookMeta: { fontFamily: F.ar, fontSize: 13, color: C.muted, textAlign: START },
   count: { fontFamily: F.ar, fontSize: 12, color: C.muted, textAlign: START },
+  login: { backgroundColor: C.surface, borderRadius: 18, padding: 18, gap: 14, marginTop: 4 },
+  loginText: { fontFamily: F.ar, fontSize: 15, lineHeight: 25, color: C.text, textAlign: START },
+  loginBtn: { backgroundColor: C.accent, borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
+  loginLabel: { fontFamily: F.arSemi, fontSize: 16, color: '#fff' },
+  account: { fontFamily: F.ar, fontSize: 13, color: C.muted, textAlign: START },
+  signOut: { color: C.accent, textDecorationLine: 'underline' },
   error: { fontFamily: F.ar, fontSize: 14, color: C.f, textAlign: START },
   button: { backgroundColor: C.accent, borderRadius: 16, paddingVertical: 15, alignItems: 'center', marginTop: 8 },
   buttonOff: { opacity: 0.45 },

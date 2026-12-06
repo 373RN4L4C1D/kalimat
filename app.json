@@ -2,7 +2,7 @@
   "expo": {
     "name": "Kalimat",
     "slug": "kalimat",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "app.kalimat",
-      "versionCode": 601
+      "versionCode": 700
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -28,7 +28,8 @@
     "plugins": [
       "expo-router",
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

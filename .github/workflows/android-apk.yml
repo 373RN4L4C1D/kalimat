@@ -29,13 +29,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx tsc --noEmit
-      - name: Derive app secret
-        # never in the repo: derived from a GitHub secret, identical in all workflows
+      - name: Public Supabase key for the app
+        # the publishable key is meant for apps; access is limited by sign-in and row-level security
         run: |
-          S=$(printf 'kalimat-app-secret-v1:%s' "$SUPABASE_ACCESS_TOKEN" | sha256sum | cut -c1-48)
-          echo "::add-mask::$S"
-          echo "APP_SECRET=$S" >> "$GITHUB_ENV"
-          echo "EXPO_PUBLIC_APP_SECRET=$S" >> "$GITHUB_ENV"
+          K=$(curl -sSf "https://api.supabase.com/v1/projects/vojwmhzuxromftcqkxft/api-keys" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            | jq -r '([.[] | select(.type == "publishable")][0].api_key) // ([.[] | select(.name == "anon")][0].api_key) // empty')
+          test -n "$K"
+          echo "EXPO_PUBLIC_SUPABASE_KEY=$K" >> "$GITHUB_ENV"
       - run: npx expo prebuild --platform android --clean
       - name: Build release APK
         working-directory: android

@@ -6,7 +6,8 @@ import { useCallback, useEffect, useState } from 'react';
 import type { LibraryText } from '@/data/types';
 import { LIBRARY } from '@/data/library';
 import { epubText } from './epub';
-import { ANALYSE_URL, APP_SECRET, EXTRACT_URL } from './config';
+import { authHeaders, supabase } from './auth';
+import { ANALYSE_URL, EXTRACT_URL } from './config';
 
 const KEY = 'ownTexts.v1';
 
@@ -24,13 +25,34 @@ async function saveAll(texts: LibraryText[]) {
 
 export async function deleteOwnText(id: string) {
   await saveAll((await loadOwnTexts()).filter(t => t.id !== id));
+  await supabase.from('user_texts').delete().eq('id', id); // no-op when signed out (row-level security)
+}
+
+// ---- private online backup: own texts are mirrored to the user's rows in Supabase (only they can read them)
+
+async function backup(texts: LibraryText[]) {
+  if (!texts.length || !(await supabase.auth.getSession()).data.session) return;
+  await supabase.from('user_texts').upsert(texts.map(t => ({ id: t.id, data: t })));
+}
+
+/** Merges the phone and the online backup in both directions (e.g. after a new phone or a reinstall). */
+export async function syncOwnTexts(): Promise<boolean> {
+  if (!(await supabase.auth.getSession()).data.session) return false;
+  const { data, error } = await supabase.from('user_texts').select('id, data');
+  if (error) return false;
+  const local = await loadOwnTexts();
+  const have = new Set(local.map(t => t.id)), remote = new Set(data.map(r => r.id));
+  const fromCloud = data.filter(r => !have.has(r.id)).map(r => r.data as LibraryText);
+  if (fromCloud.length) await saveAll([...local, ...fromCloud].sort((a, b) => b.id.localeCompare(a.id)));
+  await backup(local.filter(t => !remote.has(t.id)));
+  return fromCloud.length > 0;
 }
 
 /** Sends a short text (max 4000 characters) to the analysis function. */
 export async function analyse(title: string, text: string): Promise<LibraryText> {
   const res = await fetch(ANALYSE_URL, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-app-secret': APP_SECRET },
+    headers: { 'content-type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({ title, text }),
   });
   const body = await res.json().catch(() => ({}));
@@ -43,13 +65,17 @@ export async function analyse(title: string, text: string): Promise<LibraryText>
 export async function analyseAndSave(title: string, text: string): Promise<LibraryText> {
   const result = await analyse(title, text);
   await saveAll([result, ...(await loadOwnTexts())]);
+  await backup([result]).catch(() => {});
   return result;
 }
 
 /** Own texts, reloaded whenever `reload` is called (e.g. on screen focus). */
 export function useOwnTexts() {
   const [texts, setTexts] = useState<LibraryText[]>([]);
-  const reload = useCallback(() => { loadOwnTexts().then(setTexts); }, []);
+  const reload = useCallback(() => {
+    loadOwnTexts().then(setTexts);
+    syncOwnTexts().then(changed => { if (changed) loadOwnTexts().then(setTexts); }).catch(() => {});
+  }, []);
   useEffect(reload, [reload]);
   return { texts, reload };
 }
@@ -93,7 +119,7 @@ export async function importFile(): Promise<{ name: string; text: string } | nul
   }
   const res = await fetch(EXTRACT_URL, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-app-secret': APP_SECRET },
+    headers: { 'content-type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({ name: asset.name, base64: toBase64(buf) }),
   });
   const body = await res.json().catch(() => ({}));

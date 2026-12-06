@@ -43,7 +43,9 @@ export function PagedReader({ id, title, pages, start, load, onPage, loadingLabe
     <View style={s.footer}>
       {state.error ? (
         <View style={s.status}>
-          <Text style={s.error}>تعذّر تحميل الصفحة: {state.error}</Text>
+          <Text style={s.error}>
+            {state.error === 'LOGIN' ? 'لتحليل هذه الصفحة سجّلي الدخول بحساب Google من شاشة «نص جديد».' : `تعذّر تحميل الصفحة: ${state.error}`}
+          </Text>
           <Pressable style={s.retry} onPress={() => setAttempt(a => a + 1)}>
             <Text style={s.retryLabel}>أعد المحاولة</Text>
           </Pressable>

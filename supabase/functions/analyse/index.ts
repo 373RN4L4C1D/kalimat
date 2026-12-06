@@ -1,15 +1,15 @@
 // POST { title, text } -> LibraryText (same shape as the bundled library).
 // Splits the text into chunks of sentences, analyses them in parallel with Claude
 // (structured JSON output against SCHEMA), then checks and links the result.
-import { authorised } from '../_shared/secret.ts';
-import { useQuota } from '../_shared/quota.ts';
+import { caller, CORS_HEADERS } from '../_shared/secret.ts';
+import { refund, useQuota } from '../_shared/quota.ts';
 import { analyseText } from '../_shared/analyseText.ts';
 
 const MODEL = 'claude-haiku-5-5'; // only for texts users add; the library is analysed offline
 const MAX_CHARS = 4000;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'content-type, x-app-secret',
+  'Access-Control-Allow-Headers': CORS_HEADERS,
 };
 
 const TOKEN = {
@@ -118,13 +118,15 @@ Deno.serve(async req => {
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json' } });
 
-  if (!authorised(req)) return json({ error: 'unauthorised' }, 401);
+  const who = await caller(req);
+  if (!who) return json({ error: 'unauthorised' }, 401);
   const { title, text } = await req.json().catch(() => ({}));
   if (typeof text !== 'string' || !text.trim()) return json({ error: 'empty text' }, 400);
   if (text.length > MAX_CHARS) return json({ error: `text longer than ${MAX_CHARS} characters` }, 413);
 
+  const id = who.kind === 'user' ? who.id : 'ci';
+  if (!(await useQuota(id, text.length))) return json({ error: 'daily limit reached', code: 'quota' }, 429);
   try {
-    if (!(await useQuota(text.length))) return json({ error: 'daily limit reached', code: 'quota' }, 429);
     const sentences = await analyseText(text, ask);
     return json({
       id: `own-${Date.now()}`,
@@ -137,6 +139,7 @@ Deno.serve(async req => {
       sentences,
     });
   } catch (e) {
+    await refund(id, text.length).catch(() => {});
     return json({ error: String(e) }, 502);
   }
 });

@@ -1,13 +1,13 @@
 // POST { name, base64 } -> { text } : plain text from .txt .md .html .pdf .docx .odt (no OCR).
 import { unzipSync } from 'npm:fflate@0.8.3';
 import { extractText as pdfText, getDocumentProxy } from 'npm:unpdf@2.2.3';
-import { authorised } from '../_shared/secret.ts';
+import { caller, CORS_HEADERS } from '../_shared/secret.ts';
 import { extractText } from '../_shared/extractText.ts';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'content-type, x-app-secret',
+  'Access-Control-Allow-Headers': CORS_HEADERS,
 };
 
 function fromBase64(b64: string) {
@@ -22,7 +22,8 @@ Deno.serve(async req => {
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { ...CORS, 'content-type': 'application/json' } });
 
-  if (!authorised(req)) return json({ error: 'unauthorised' }, 401);
+  const who = await caller(req);
+  if (!who) return json({ error: 'unauthorised' }, 401);
   const { name, base64 } = await req.json().catch(() => ({}));
   if (typeof name !== 'string' || typeof base64 !== 'string') return json({ error: 'name and base64 required' }, 400);
   const bytes = fromBase64(base64.replace(/^data:[^,]*,/, ''));

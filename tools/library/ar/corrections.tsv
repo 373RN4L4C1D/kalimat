@@ -1,0 +1,107 @@
+# spaCy lemma/POS mistakes: wrong lemma	right lemma	[right POS]
+abtrockne	abtrocknen
+angelächelt	anlächeln
+angemacht	anmachen
+anRufen	anrufen
+aufgeblasen	aufblasen
+aufstanden	aufstehen
+ausgeblasen	ausblasen
+ausRuhe	ausruhen
+ausstiegen	aussteigen
+durchgesagen	durchsagen
+floss	fließen
+froren	frieren
+gegessen	essen
+geh	gehen
+gerochen	riechen
+geschienen	scheinen
+hehen	hängen
+hinausgelaufen	hinauslaufen
+issen	essen
+Isst	essen	VERB
+kannst	können
+kommsen	kommen
+kommst	kommen
+mitBringen	mitbringen
+muss	müssen
+mussen	müssen
+musst	müssen
+musste	müssen
+rannen	rennen
+schneiten	schneien
+siehst	sehen
+sprichen	sprechen
+sprungen	springen
+telefoniern	telefonieren
+vorgelaufen	vorlaufen
+wussten	wissen
+wusstest	wissen
+wäschn	waschen
+weißen	wissen	VERB
+zurückgelaufen	zurücklaufen
+zurückgeschrieben	zurückschreiben
+willst	wollen
+hält	halten
+hast	haben
+brauchst	brauchen	VERB
+erleichtern	erleichtert	ADJ
+launen	gelaunt	ADJ
+kürze	kurz	ADJ
+bewölkt	bewölkt	ADJ
+dusche	duschen	VERB
+grinsen	grinsen	VERB
+Frücht	Frucht
+Lichterkett	Lichterkette
+Nüs	Nuss
+Orang	Orange
+Plastiktüt	Plastiktüte
+Rucksäck	Rucksack
+Schränk	Schrank
+Türme	Turm
+Kekse	Keks
+Klöße	Kloß
+Äpfel	Apfel
+Eier	Ei
+Cafés	Café
+Kräuter	Kraut
+Handschuhe	Handschuh
+Schokoladenkekse	Schokoladenkeks
+Gohli	Gohlis
+Paß	Pass
+deutsche	Deutsche
+Jüngste	Jüngste
+Dr.	Dr.	NAME
+Bad	Bad	NOUN
+Basilikum	Basilikum	NOUN
+Croissant	Croissant	NOUN
+Geburtstag	Geburtstag	NOUN
+Obst	Obst	NOUN
+Hallo	hallo	INTJ
+Tschüss	tschüss	INTJ
+Hmm	hmm	INTJ
+Super	super	INTJ
+Aaaah	aaaah	INTJ
+Puh	puh	INTJ
+wow	wow	INTJ
+Piep	piep	INTJ
+Psst	psst	INTJ
+Oh	oh	INTJ
+Danke	danke	INTJ
+neunzehn	neunzehn	NUM
+23.	23	NUM
+B1.1.	B1.1	NAME
+C1.	C1	NAME
+Lila	lila	ADJ
+lila	lila	ADJ
+neue	neu	ADJ
+rote	rot	ADJ
+polnisch	polnisch	ADJ
+gut	gut	ADJ
+Grün	grün	ADJ
+erwachsene	Erwachsene	NOUN
+husten	husten	VERB
+kochen	kochen	VERB
+telefonieren	telefonieren	VERB
+schlucken	schlucken	VERB
+anziehen	anziehen	VERB
+setz	setzen

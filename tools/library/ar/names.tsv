@@ -1,0 +1,110 @@
+# names (NAME) and numbers (NUM): lemma	POS	Arabic
+Adam	NAME	آدم
+Afghanistan	NAME	أفغانستان
+Ahmad	NAME	أحمد
+Aleppo	NAME	حلب
+Algerien	NAME	الجزائر
+Amira	NAME	أميرة
+Becker	NAME	بيكر
+Berlin	NAME	برلين
+Brasilien	NAME	البرازيل
+Braun	NAME	براون
+Cospudener	NAME	كوسبودنر (اسم بحيرة)
+DDR	NAME	ألمانيا الشرقية سابقًا (DDR)
+Deutschland	NAME	ألمانيا
+Dresden	NAME	دريسدن
+Elbe	NAME	نهر الإلبه
+Eritrea	NAME	إريتريا
+Fatima	NAME	فاطمة
+Gohlis	NAME	غوليس (حيّ في لايبزيغ)
+Gohliser	NAME	(شارع) غوليس
+Gouda	NAME	جبن غودا
+Haddad	NAME	حدّاد
+Hana	NAME	هناء
+Hoffmann	NAME	هوفمان
+Holland	NAME	هولندا
+Indien	NAME	الهند
+Jonas	NAME	يوناس
+Julia	NAME	يوليا
+Karim	NAME	كريم
+Krüger	NAME	كروغر
+Leipzig	NAME	لايبزيغ
+Leipzig-Gohlis	NAME	لايبزيغ-غوليس
+Lena	NAME	لينا
+Lina	NAME	لينة
+Lindenstraße	NAME	شارع ليندن
+Leibnizstraße	NAME	شارع لايبنتس
+Lorenz	NAME	لورنتس
+Maria	NAME	ماريا
+Mehmet	NAME	محمد (مَهمت)
+Mimi	NAME	ميمي (اسم القطة)
+Nadia	NAME	نادية
+Neumann	NAME	نويمان
+Oleksandr	NAME	أولكسندر
+Omar	NAME	عمر
+Paracetamol	NAME	باراسيتامول (دواء)
+Polen	NAME	بولندا
+Rathen	NAME	راتن
+Sachsen	NAME	ساكسونيا
+Samira	NAME	سميرة
+Schmidt	NAME	شميت
+Schulze	NAME	شولتسه
+Schweiz	NAME	سويسرا (Sächsische Schweiz = منطقة جبلية)
+Spanien	NAME	إسبانيا
+Syrien	NAME	سوريا
+Tobias	NAME	توبياس
+Türkei	NAME	تركيا
+Ukraine	NAME	أوكرانيا
+Vietnam	NAME	فيتنام
+Wagner	NAME	فاغنر
+Yusuf	NAME	يوسف
+Dr.	NAME	الدكتورة (لقب)
+A	NAME	A (حرف في الرقم)
+A1	NAME	المستوى A1
+B1.1	NAME	المستوى B1.1
+C1	NAME	المستوى C1
+dreiundsechzig	NUM	63
+fünfhundertdreißig	NUM	530
+fünfunddreißig	NUM	35
+neunundachtzig	NUM	89
+sechsundvierzig	NUM	46
+fünfundzwanzig	NUM	25
+neunzehn	NUM	19
+15	NUM	15
+18:45	NUM	18:45
+19	NUM	19
+23	NUM	23
+6	NUM	6
+85	NUM	85
+acht	NUM	8
+achthundert	NUM	800
+achtunddreißig	NUM	38
+achtzehn	NUM	18
+achtzig	NUM	80
+drei	NUM	3
+dreiunddreißig	NUM	33
+dreiundzwanzig	NUM	23
+dreißig	NUM	30
+einer	NUM	واحد
+eins	NUM	1
+elf	NUM	11
+fünf	NUM	5
+fünfhundert	NUM	500
+fünfunddreißig	NUM	35
+fünfzehn	NUM	15
+fünfzig	NUM	50
+null	NUM	0
+sechs	NUM	6
+sechzig	NUM	60
+sieben	NUM	7
+siebzig	NUM	70
+vier	NUM	4
+vierzehn	NUM	14
+vierzig	NUM	40
+zehn	NUM	10
+zwanzig	NUM	20
+zwei	NUM	2
+zweieinhalb	NUM	2.5
+zweiunddreißig	NUM	32
+zwölf	NUM	12
+hundert	NUM	100

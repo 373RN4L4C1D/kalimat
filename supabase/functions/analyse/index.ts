@@ -4,7 +4,7 @@
 import { APP_SECRET } from '../_shared/secret.ts';
 import { analyseText } from '../_shared/analyseText.ts';
 
-const MODEL = 'claude-sonnet-5-5'; // more accurate meanings in context than Haiku
+const MODEL = 'claude-haiku-5-5'; // only for texts users add; the library is analysed offline
 const MAX_CHARS = 4000;
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -85,7 +85,8 @@ async function ask(sentences: string[]): Promise<unknown> {
     }
     if (!res.ok) throw new Error(`Claude API ${res.status}: ${await res.text()}`);
     const data = await res.json();
-    return data.content?.find((b: any) => b.type === 'text')?.text ?? null; // JSON string, parsed in analyseText
+    const block = data.content?.find((b: any) => b.type === 'tool_use' || b.type === 'text');
+    return block?.type === 'tool_use' ? block.input : block?.text ?? null; // shape checked in analyseText
   }
 }
 
@@ -101,7 +102,11 @@ function call(sentences: string[]) {
       model: MODEL,
       max_tokens: 16000,
       system: SYSTEM,
-      output_config: { format: { type: 'json_schema', schema: SCHEMA } },
+      // Haiku: forced tool call; models that reject tool_choice (Sonnet 5.5): structured output
+      ...(MODEL.includes('haiku')
+        ? { tools: [{ name: 'analysis', description: 'The analysed sentences', input_schema: SCHEMA }],
+            tool_choice: { type: 'tool', name: 'analysis' } }
+        : { output_config: { format: { type: 'json_schema', schema: SCHEMA } } }),
       messages: [{ role: 'user', content: `${sentences.length} lines, return exactly ${sentences.length} sentences:\n` + sentences.map((s, k) => `[${k + 1}] ${s}`).join('\n') }],
     }),
   });

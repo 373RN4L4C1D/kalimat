@@ -1,0 +1,417 @@
+# lemma	POS	Arabic meaning   (adjectives, adverbs, function words, names, numbers, interjections)
+allergisch	ADJ	لديه حساسية
+allgemein	ADJ	عام
+alt	ADJ	قديم (عمره)
+anderer	ADJ	آخر
+angenehm	ADJ	مريح (لطيف)
+anstrengend	ADJ	مُتعِب
+arabisch	ADJ	عربي
+bequem	ADJ	مريح
+berühmt	ADJ	مشهور
+bestimmt	ADJ	بالتأكيد
+bewölkt	ADJ	غائم
+billig	ADJ	رخيص
+blau	ADJ	أزرق
+bunt	ADJ	ملوّن
+chaotisch	ADJ	فوضوي
+deutlich	ADJ	واضح
+deutsch	ADJ	ألماني
+dick	ADJ	سميك
+direkt	ADJ	مباشرةً
+dritter	ADJ	الثالث
+dunkel	ADJ	مظلم (داكن)
+eigen	ADJ	خاص به
+einfach	ADJ	بسيط (سهل)
+einverstanden	ADJ	موافق
+einzeln	ADJ	مفرد (منفصل)
+elektronisch	ADJ	إلكتروني
+entfernt	ADJ	بعيد
+erleichtert	ADJ	مرتاح (بعد قلق)
+erschrocken	ADJ	مذعور
+erster	ADJ	الأول
+fair	ADJ	عادل
+falsch	ADJ	خاطئ
+fantastisch	ADJ	رائع
+fern	ADJ	بعيد
+fertig	ADJ	جاهز (منتهٍ)
+fest	ADJ	ثابت
+frech	ADJ	شقيّ
+frei	ADJ	حرّ (فارغ، عطلة)
+freundlich	ADJ	ودود
+frisch	ADJ	طازج
+früh	ADJ	مبكّر
+ganz	ADJ	كامل (تمامًا)
+geduldig	ADJ	صبور
+geehrt	ADJ	المحترم (في الرسائل)
+gelaunt	ADJ	المزاج (gut gelaunt = في مزاج جيد)
+gelb	ADJ	أصفر
+gemütlich	ADJ	مريح (دافئ)
+genau	ADJ	بالضبط (دقيق)
+gestresst	ADJ	متوتّر
+gesund	ADJ	صحّي
+gleich	ADJ	نفسه (حالًا)
+gleichzeitig	ADJ	في الوقت نفسه
+glücklich	ADJ	سعيد
+grau	ADJ	رمادي
+groß	ADJ	كبير
+grün	ADJ	أخضر
+gut	ADJ	جيد
+halb	ADJ	نصف
+heiß	ADJ	حارّ
+hell	ADJ	مضيء (فاتح)
+hilfsbereit	ADJ	متعاون
+hoch	ADJ	عالٍ
+interessant	ADJ	مثير للاهتمام
+jung	ADJ	شابّ (صغير السن)
+kalt	ADJ	بارد
+kaputt	ADJ	معطّل (مكسور)
+klein	ADJ	صغير
+klug	ADJ	ذكي
+komisch	ADJ	غريب
+kompliziert	ADJ	معقّد
+krank	ADJ	مريض
+kurz	ADJ	قصير
+kühl	ADJ	بارد قليلًا
+lang	ADJ	طويل
+langsam	ADJ	بطيء (ببطء)
+laut	ADJ	عالي الصوت
+lebhaft	ADJ	حيوي
+lecker	ADJ	لذيذ
+leer	ADJ	فارغ
+leicht	ADJ	سهل (خفيف)
+leid	ADJ	(es tut mir leid = أنا آسف)
+leise	ADJ	بهدوء (منخفض الصوت)
+letzter	ADJ	الأخير (الماضي)
+lieb	ADJ	عزيز (لطيف)
+links	ADJ	يسارًا
+lockig	ADJ	مجعّد
+lustig	ADJ	مضحك (مرح)
+modern	ADJ	حديث
+müde	ADJ	متعب (نعسان)
+natürlich	ADJ	طبيعي (طبعًا)
+neblig	ADJ	ضبابي
+nervös	ADJ	متوتّر
+nett	ADJ	لطيف
+neu	ADJ	جديد
+neugierig	ADJ	فضولي
+niedrig	ADJ	منخفض
+normal	ADJ	عادي
+nächster	ADJ	التالي (القادم)
+orange	ADJ	برتقالي اللون
+plötzlich	ADJ	فجأة
+praktisch	ADJ	عملي
+pünktlich	ADJ	في الموعد
+richtig	ADJ	صحيح (حقًّا)
+robust	ADJ	متين
+rot	ADJ	أحمر
+ruhig	ADJ	هادئ
+rund	ADJ	مستدير
+sauer	ADJ	حامض
+schief	ADJ	مائل
+schlecht	ADJ	سيئ
+schmal	ADJ	ضيّق
+schmutzig	ADJ	متّسخ
+schnell	ADJ	سريع
+schwarz	ADJ	أسود
+schwer	ADJ	صعب (ثقيل)
+schwierig	ADJ	صعب
+schön	ADJ	جميل
+seltsam	ADJ	غريب
+sicher	ADJ	آمن (متأكّد)
+silbern	ADJ	فضّي
+sonnig	ADJ	مشمس
+spannend	ADJ	مشوّق
+spät	ADJ	متأخّر
+stark	ADJ	قوي (شديد)
+steil	ADJ	شديد الانحدار
+still	ADJ	هادئ (صامت)
+stolz	ADJ	فخور
+stoßfest	ADJ	مقاوم للصدمات
+streng	ADJ	صارم
+sächsisch	ADJ	سكسوني (من ولاية ساكسونيا)
+teuer	ADJ	غالٍ
+tief	ADJ	عميق
+toll	ADJ	رائع
+traurig	ADJ	حزين
+tschechisch	ADJ	تشيكي
+typisch	ADJ	نموذجي (معتاد)
+unbekannt	ADJ	مجهول (غير معروف)
+ungefähr	ADJ	تقريبًا
+verheiratet	ADJ	متزوّج
+verrückt	ADJ	مجنون (غريب)
+verschieden	ADJ	مختلف
+vierter	ADJ	الرابع
+voll	ADJ	ممتلئ (مزدحم)
+vorsichtig	ADJ	بحذر
+warm	ADJ	دافئ
+wasserdicht	ADJ	مقاوم للماء
+weich	ADJ	طريّ
+weit	ADJ	بعيد (واسع)
+weiß	ADJ	أبيض
+wichtig	ADJ	مهمّ
+willkommen	ADJ	مرحبًا بك
+windig	ADJ	عاصف
+winzig	ADJ	صغير جدًّا
+wirklich	ADJ	حقًّا
+wunderbar	ADJ	رائع
+wunderschön	ADJ	جميل جدًّا
+zufrieden	ADJ	راضٍ
+zweiter	ADJ	الثاني
+ähnlich	ADJ	مشابه
+abends	ADV	مساءً
+aber	ADV	لكن (حقًّا)
+allein	ADV	وحده
+also	ADV	إذن
+anders	ADV	بشكل مختلف
+auch	ADV	أيضًا
+bald	ADV	قريبًا
+besonders	ADV	خاصةً (مميّز)
+bisher	ADV	حتى الآن
+bisschen	ADV	قليلًا
+bitte	ADV	من فضلك
+ca.	ADV	حوالي
+da	ADV	هناك (هنا، حينئذٍ)
+dabei	ADV	معه (في أثناء ذلك)
+dafür	ADV	لذلك (من أجل ذلك)
+damals	ADV	في ذلك الوقت
+damit	ADV	به (بذلك)
+danach	ADV	بعد ذلك
+dann	ADV	ثم
+daran	ADV	به (فيه)
+darauf	ADV	عليه (إليه)
+davon	ADV	عنه (منه)
+dazu	ADV	مع ذلك (إضافةً إلى ذلك)
+deshalb	ADV	لذلك
+deswegen	ADV	لهذا السبب
+diesmal	ADV	هذه المرة
+doch	ADV	بلى (مع ذلك)
+dort	ADV	هناك
+draußen	ADV	في الخارج
+dreimal	ADV	ثلاث مرات
+drittens	ADV	ثالثًا
+eigentlich	ADV	في الواقع
+einmal	ADV	مرة واحدة
+erst	ADV	أولًا (فقط، لم … إلا)
+erstens	ADV	أولًا
+etwa	ADV	حوالي
+extra	ADV	إضافي
+fast	ADV	تقريبًا
+gar	ADV	إطلاقًا (gar nicht = أبدًا)
+geradeaus	ADV	إلى الأمام مباشرة
+gerade	ADV	الآن (للتوّ)
+gern	ADV	بكل سرور (بِحُب)
+gestern	ADV	أمس
+grinsen	ADV	يبتسم ابتسامة عريضة
+heute	ADV	اليوم
+hier	ADV	هنا
+hierher	ADV	إلى هنا
+hinten	ADV	في الخلف
+hundertmal	ADV	مئة مرة
+immer	ADV	دائمًا
+insgesamt	ADV	إجمالًا
+ja	ADV	نعم (طبعًا)
+jetzt	ADV	الآن
+kaum	ADV	بالكاد
+lange	ADV	طويلًا
+leider	ADV	للأسف
+lieber	ADV	يُفضِّل
+manchmal	ADV	أحيانًا
+mehr	ADV	أكثر
+meistens	ADV	في الغالب
+mindestens	ADV	على الأقل
+mittags	ADV	ظهرًا
+morgen	ADV	غدًا
+morgens	ADV	صباحًا
+nebenan	ADV	في الجوار
+nie	ADV	أبدًا
+noch	ADV	لا يزال (أيضًا)
+normalerweise	ADV	عادةً
+nur	ADV	فقط
+oben	ADV	في الأعلى
+obendrauf	ADV	في الأعلى (فوقه)
+oft	ADV	غالبًا (كثيرًا)
+online	ADV	عبر الإنترنت
+rechts	ADV	يمينًا
+schon	ADV	بالفعل (منذ)
+sehr	ADV	جدًّا
+so	ADV	هكذا (جدًّا)
+sofort	ADV	فورًا
+sogar	ADV	حتى (بل)
+sonst	ADV	وإلا
+trotzdem	ADV	مع ذلك
+unbedingt	ADV	حتمًا
+unten	ADV	في الأسفل
+unterwegs	ADV	في الطريق
+viel	ADV	كثيرًا
+vielleicht	ADV	ربما
+vorher	ADV	قبل ذلك
+vorhin	ADV	قبل قليل
+wann	ADV	متى
+warum	ADV	لماذا
+weg	ADV	بعيدًا (ذهب)
+weiter	ADV	أكثر (مواصلةً)
+wen	PRON	مَن (مفعول به)
+wie	ADV	كيف (مثل)
+wieder	ADV	مرة أخرى
+ziemlich	ADV	إلى حدّ ما
+zuerst	ADV	أولًا
+zurück	ADV	عائدًا (إلى الخلف)
+zusammen	ADV	معًا
+zwar	ADV	صحيح أنّ
+zweimal	ADV	مرتين
+zweitens	ADV	ثانيًا
+öfter	ADV	أكثر من مرة
+überall	ADV	في كل مكان
+aber	CONJ	لكن
+als	CONJ	عندما (من، كـ)
+bis	CONJ	حتى
+damit	CONJ	لكي
+dass	CONJ	أنّ
+denn	CONJ	لأنّ
+doch	CONJ	لكن
+ob	CONJ	هل (إذا)
+obwohl	CONJ	مع أنّ
+oder	CONJ	أو
+sobald	CONJ	بمجرّد أن
+sondern	CONJ	بل
+sowie	CONJ	وكذلك
+um	CONJ	لكي (um … zu)
+und	CONJ	و
+weil	CONJ	لأنّ
+wenn	CONJ	إذا (عندما)
+wie	CONJ	كما (كيف)
+wo	CONJ	حيث (أين)
+woher	CONJ	من أين
+aller	DET	كل
+bisschen	DET	قليل (ein bisschen = قليلًا)
+dein	DET	ـكَ / ـكِ (ملكك)
+der	DET	ال (أداة التعريف)
+dieser	DET	هذا
+ein	DET	أداة النكرة (واحد)
+etwas	DET	بعض (شيء من)
+ihr	DET	ـها (ملكها) / ـهم
+irgendwelcher	DET	أيّ
+jeder	DET	كل
+kein	DET	لا (أداة النفي)
+mancher	DET	بعض
+mehr	DET	أكثر
+mein	DET	ـي (ملكي)
+meister	DET	معظم
+paar	DET	بضعة (ein paar)
+sein	DET	ـه (ملكه)
+solcher	DET	مثل هذا
+unser	DET	ـنا (ملكنا)
+viel	DET	كثير
+vieler	DET	كثير
+welcher	DET	أيّ (الذي)
+wenig	DET	قليل
+ach	INTJ	آه
+na	INTJ	حسنًا (إذن)
+oh	INTJ	أوه
+piep	INTJ	بيب (صوت الجهاز)
+psst	INTJ	صه!
+aaaah	INTJ	آآآه
+hmm	INTJ	ممم
+puh	INTJ	أُف
+wow	INTJ	واو
+hallo	INTJ	مرحبًا
+tschüss	INTJ	مع السلامة
+danke	INTJ	شكرًا
+super	INTJ	ممتاز
+ab	PREP	ابتداءً من
+als	PREP	كـ (بصفته)
+an	PREP	على (عند، في)
+auf	PREP	على (إلى)
+aus	PREP	من
+außer	PREP	باستثناء
+bei	PREP	عند (لدى)
+bis	PREP	حتى
+durch	PREP	عبر (من خلال)
+für	PREP	لـ (من أجل)
+gegen	PREP	ضد (حوالي)
+hinter	PREP	خلف
+in	PREP	في (إلى)
+innerhalb	PREP	خلال
+mit	PREP	مع (بـ)
+nach	PREP	بعد (إلى)
+neben	PREP	بجانب
+ohne	PREP	بدون
+per	PREP	عبر (بواسطة)
+seit	PREP	منذ
+um	PREP	في الساعة (حول)
+unter	PREP	تحت
+von	PREP	من
+vor	PREP	أمام (قبل)
+wegen	PREP	بسبب
+wie	PREP	مثل
+zu	PREP	إلى
+zwischen	PREP	بين
+über	PREP	فوق (عن)
+gegenüber	PREP	مقابل
+alle	PRON	الجميع
+aller	PRON	الجميع
+anderer	PRON	آخر
+beide	PRON	كلاهما
+bisschen	PRON	قليل
+der	PRON	الذي (هذا)
+dich	PRON	إيّاك
+dir	PRON	لك
+du	PRON	أنتَ / أنتِ
+ein	PRON	واحد
+einer	PRON	أحد
+einige	PRON	بعض
+einiger	PRON	بعض
+er	PRON	هو
+es	PRON	هو / هي (لغير العاقل)
+etwas	PRON	شيء
+genug	PRON	ما يكفي
+ich	PRON	أنا
+ihm	PRON	له
+ihn	PRON	إيّاه
+ihnen	PRON	لهم (لحضرتك)
+ihr	PRON	لها (أنتم)
+jeder	PRON	كل واحد
+jemand	PRON	أحد
+kein	PRON	لا أحد (لا شيء)
+man	PRON	المرء
+mancher	PRON	بعضهم
+mehr	PRON	أكثر
+mich	PRON	إيّاي (نفسي)
+mir	PRON	لي
+nichts	PRON	لا شيء
+sich	PRON	نفسه (ضمير انعكاسي)
+sie	PRON	هي (هم)
+Sie	PRON	حضرتك (صيغة الاحترام)
+uns	PRON	لنا (إيّانا)
+viel	PRON	كثير
+was	PRON	ماذا (ما)
+wer	PRON	مَن
+wir	PRON	نحن
+deins	PRON	لك (الذي لك)
+bitte	PART	من فضلك
+danke	PART	شكرًا
+ja	PART	نعم
+nein	PART	لا
+nicht	PART	لا (أداة النفي)
+zu	PART	أن (قبل المصدر) / جدًّا
+am	PART	(am … -sten = الأكثر)
+dran	ADV	(dran sein = يأتي دوره)
+vorbei	ADV	انتهى
+weg	PART	بعيدًا
+zurück	PART	عائدًا
+gegenüber	ADV	في المقابل
+da	PART	هناك
+lila	ADJ	بنفسجي
+polnisch	ADJ	بولندي
+schlucken	VERB	يبلع
+viele	DET	كثير
+letzt	ADJ	الأخير (الماضي)
+cospudener	ADJ	كوسبودنر (اسم بحيرة)
+gohliser	ADJ	(شارع) غوليس
+Deutsche	ADJ	ألمانية
+1.	ADJ	الأول
+30.	ADJ	الثلاثون
+14.	ADJ	الرابع عشر
+dreißigster	ADJ	الثلاثون
+zweit	ADJ	الثاني
+vierzehnter	ADJ	الرابع عشر

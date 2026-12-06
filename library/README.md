@@ -25,3 +25,17 @@ Leerzeilen trennen Absätze.
 - `level`: A1, A2, B1, B2 oder C1.
 
 `texts/` und `index.json` werden automatisch erzeugt – nicht von Hand ändern.
+
+## Wie Texte analysiert werden
+
+- **Ohne API (bevorzugt):** Grammatik mit spaCy (`de_core_news_lg`, freies Sprachmodell), arabische Bedeutungen
+  und Satzübersetzungen in `tools/library/ar/` (Wörterbuch + eine Datei pro Text).
+  ```
+  node --experimental-strip-types tools/library/pages.ts > tools/library/work/pages.json
+  python3 tools/library/parse.py
+  python3 tools/library/assemble.py --write
+  node --experimental-strip-types tools/library/publish.ts
+  ```
+  `assemble.py` meldet jedes Wort und jeden Satz ohne Arabisch.
+- **Mit API (Rückfall):** Liegt für einen neuen Text in `src/` noch keine Analyse vor, analysiert ihn der Workflow
+  „Publish library“ über die Analyse-Funktion (Haiku) – das braucht API-Guthaben.
